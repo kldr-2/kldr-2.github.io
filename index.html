@@ -143,6 +143,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .facts dt { padding-top: .25rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .facts dd { margin: 0; font-size: 1.05rem; font-weight: 500; }
 .facts:empty { display: none; }
+.cta {
+  display: inline-flex; align-items: center; gap: .6rem; margin-top: 2rem; padding: .8rem 1.4rem; border: 2px solid var(--ink); border-radius: 999px;
+  font-size: 1.05rem; font-weight: 700; color: var(--ink); text-decoration: none; transition: background-color .25s ease, color .25s ease;
+}
+.cta:hover, .cta:focus-visible { background: var(--ink); color: var(--accent, var(--bone)); }
+.cta[hidden] { display: none; }
 
 .slot { height: 62vh; width: 100%; }   /* empty on purpose: the sign's letter lands here */
 .content.on .rise { animation: rise .85s var(--ease-out) backwards; animation-delay: calc(.3s + var(--i, 0) * 90ms); }
@@ -479,6 +485,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
       <p class="lead rise" id="lead" style="--i:1"></p>
       <ol class="steps" id="steps"></ol>
       <dl class="facts" id="facts"></dl>
+      <a class="cta rise" id="cta" target="_blank" rel="noopener" hidden></a>
     </div>
     <div class="slot" id="slot" aria-hidden="true"></div>
   </div>
@@ -505,7 +512,8 @@ const PROJECTS = {
         facts: [['Focus', 'Software engineering, AI and data-driven business'], ['Minor', 'Digital forensics'], ['Languages', 'Dutch (native), English (C1)'], ['Approach', 'Analytical, curious, a team player, always after structural, inventive IT solutions']] },
   l:  { letter: 'L', color: '#18DE97',
         title: 'LoopBooth', lead: 'A collaborative, browser-based dubbing studio.',
-        steps: ['Split videos into lines', 'Assign takes', 'Export finished dubs'] },
+        steps: ['Split videos into lines', 'Assign takes', 'Export finished dubs'],
+        link: { href: 'https://loopbooth.ai.studio/', label: 'Open LoopBooth ↗' } },
   d:  { letter: 'D', color: '#F59316',  ...SOON },
   r:  { letter: 'R', color: '#129FF7', ...SOON },
   '2': { letter: '2', color: '#F3EFE7', ...SOON },
@@ -656,6 +664,13 @@ function fillContent(scope, key) {               // the words of a page, written
     row.append(dt, dd);
     return row;
   }));
+  const cta = at('cta');
+  if (cta) {
+    cta.hidden = !p.link;
+    cta.href = p.link?.href ?? '';
+    cta.textContent = p.link?.label ?? '';
+    cta.style.setProperty('--i', 3 + Math.max(p.steps.length, (p.facts ?? []).length));
+  }
 }
 function paint(key) {
   const p = PROJECTS[key];
