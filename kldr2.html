@@ -1,0 +1,1263 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120d0c">
+<title>kldr2</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzYgMTE0IiBmaWxsPSJub25lIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IktMRFIyIExvZ28iPgogIDxkZWZzPgogICAgPGZpbHRlciBpZD0ia2xkclJpbUdsb3ciIHg9Ii0yMCUiIHk9Ii0yMCUiIHdpZHRoPSIxNDAlIiBoZWlnaHQ9IjE0MCUiPgogICAgICA8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyLjQiIHJlc3VsdD0iYmx1ciIvPgogICAgICA8ZmVNZXJnZT4KICAgICAgICA8ZmVNZXJnZU5vZGUgaW49ImJsdXIiLz4KICAgICAgICA8ZmVNZXJnZU5vZGUgaW49IlNvdXJjZUdyYXBoaWMiLz4KICAgICAgPC9mZU1lcmdlPgogICAgPC9maWx0ZXI+CiAgICA8ZmlsdGVyIGlkPSJnbG93SyIgeD0iLTM1JSIgeT0iLTM1JSIgd2lkdGg9IjE3MCUiIGhlaWdodD0iMTcwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIwIiBzdGREZXZpYXRpb249IjMuMiIgZmxvb2QtY29sb3I9IiNCMDQyRkYiIGZsb29kLW9wYWNpdHk9IjAuODUiLz4KICAgIDwvZmlsdGVyPgogICAgPGZpbHRlciBpZD0iZ2xvd0wiIHg9Ii0zNSUiIHk9Ii0zNSUiIHdpZHRoPSIxNzAlIiBoZWlnaHQ9IjE3MCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMCIgc3RkRGV2aWF0aW9uPSIzLjIiIGZsb29kLWNvbG9yPSIjMUNFMzlBIiBmbG9vZC1vcGFjaXR5PSIwLjg1Ii8+CiAgICA8L2ZpbHRlcj4KICAgIDxmaWx0ZXIgaWQ9Imdsb3dEIiB4PSItMzUlIiB5PSItMzUlIiB3aWR0aD0iMTcwJSIgaGVpZ2h0PSIxNzAlIj4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjAiIHN0ZERldmlhdGlvbj0iMy4yIiBmbG9vZC1jb2xvcj0iI0ZBOTgxOSIgZmxvb2Qtb3BhY2l0eT0iMC44NSIvPgogICAgPC9maWx0ZXI+CiAgICA8ZmlsdGVyIGlkPSJnbG93UiIgeD0iLTM1JSIgeT0iLTM1JSIgd2lkdGg9IjE3MCUiIGhlaWdodD0iMTcwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIwIiBzdGREZXZpYXRpb249IjMuMiIgZmxvb2QtY29sb3I9IiMxNEFBRkYiIGZsb29kLW9wYWNpdHk9IjAuODUiLz4KICAgIDwvZmlsdGVyPgogICAgPGZpbHRlciBpZD0iZ2xvdzIiIHg9Ii0zNSUiIHk9Ii0zNSUiIHdpZHRoPSIxNzAlIiBoZWlnaHQ9IjE3MCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMCIgc3RkRGV2aWF0aW9uPSIyLjYiIGZsb29kLWNvbG9yPSIjRkZGN0U4IiBmbG9vZC1vcGFjaXR5PSIwLjYiLz4KICAgIDwvZmlsdGVyPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiZ0NhcmQiIHgxPSIxMiIgeTE9IjgiIHgyPSIxMjAiIHkyPSIxMDYiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzIyMUIxQSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxNDBGMEUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InJpbUdyYWQiIHgxPSI4IiB5MT0iOCIgeDI9IjEyOCIgeTI9IjEwNiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjQTg2QkZGIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTUlIiBzdG9wLWNvbG9yPSIjN0I0Q0UyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzlBNUNGRiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CgogIDwhLS0gU3RlcHBlZCBvYnNpZGlhbiBiYWRnZSBtYXRjaGluZyBLTCAvIERSMiBzaWxob3VldHRlIC0tPgogIDxwYXRoCiAgICBkPSJNIDI0IDkgSCA3NCBBIDE0IDE0IDAgMCAxIDg4IDIzIFYgMzQgQSAxMSAxMSAwIDAgMCA5OSA0NSBIIDExMiBBIDE0IDE0IDAgMCAxIDEyNiA1OSBWIDkxIEEgMTQgMTQgMCAwIDEgMTEyIDEwNSBIIDI0IEEgMTQgMTQgMCAwIDEgMTAgOTEgViAyMyBBIDE0IDE0IDAgMCAxIDI0IDkgWiIKICAgIGZpbGw9InVybCgjYmdDYXJkKSIKICAgIHN0cm9rZT0idXJsKCNyaW1HcmFkKSIKICAgIHN0cm9rZS13aWR0aD0iMiIKICAgIGZpbHRlcj0idXJsKCNrbGRyUmltR2xvdykiCiAgLz4KCiAgPCEtLSBUb3AgUm93OiBLIChQdXJwbGUpIC0tPgogIDxwYXRoCiAgICBkPSJNIDIxIDIwIEggMjkgViAzMyBMIDQwIDIwIEggNDkuNSBMIDM2LjUgMzQuOCBMIDUwIDUxIEggNDAuMiBMIDI5IDM3LjMgViA1MSBIIDIxIFYgMjAgWiIKICAgIGZpbGw9IiNBNTM1RkYiCiAgICBzdHJva2U9IiNFMEEzRkYiCiAgICBzdHJva2Utd2lkdGg9IjAuOSIKICAgIHN0cm9rZS1saW5lam9pbj0icm91bmQiCiAgICBmaWx0ZXI9InVybCgjZ2xvd0spIgogIC8+CgogIDwhLS0gVG9wIFJvdzogTCAoTWludCBHcmVlbikgLS0+CiAgPHBhdGgKICAgIGQ9Ik0gNTUgMjAgSCA2My4yIFYgNDMuOCBIIDc3LjUgViA1MSBIIDU1IFYgMjAgWiIKICAgIGZpbGw9IiMxOERFOTciCiAgICBzdHJva2U9IiM4MEZBRDAiCiAgICBzdHJva2Utd2lkdGg9IjAuOSIKICAgIHN0cm9rZS1saW5lam9pbj0icm91bmQiCiAgICBmaWx0ZXI9InVybCgjZ2xvd0wpIgogIC8+CgogIDwhLS0gQm90dG9tIFJvdzogRCAoQW1iZXIgT3JhbmdlKSAtLT4KICA8cGF0aAogICAgZmlsbC1ydWxlPSJldmVub2RkIgogICAgZD0iTSAyMSA2MCBIIDM0LjUgQyA0NC41IDYwIDUwLjUgNjUuOCA1MC41IDc1LjUgQyA1MC41IDg1LjIgNDQuNSA5MSAzNC41IDkxIEggMjEgViA2MCBaIE0gMjkgNjcgViA4NCBIIDM0LjIgQyAzOS40IDg0IDQyLjMgODAuNyA0Mi4zIDc1LjUgQyA0Mi4zIDcwLjMgMzkuNCA2NyAzNC4yIDY3IEggMjkgWiIKICAgIGZpbGw9IiNGNTkzMTYiCiAgICBzdHJva2U9IiNGRkM4NzIiCiAgICBzdHJva2Utd2lkdGg9IjAuOSIKICAgIHN0cm9rZS1saW5lam9pbj0icm91bmQiCiAgICBmaWx0ZXI9InVybCgjZ2xvd0QpIgogIC8+CgogIDwhLS0gQm90dG9tIFJvdzogUiAoRWxlY3RyaWMgQ3lhbi1CbHVlKSAtLT4KICA8cGF0aAogICAgZmlsbC1ydWxlPSJldmVub2RkIgogICAgZD0iTSA1NSA2MCBIIDcwLjIgQyA3Ny42IDYwIDgyLjIgNjMuOCA4Mi4yIDY5LjggQyA4Mi4yIDc0LjIgNzkuNCA3Ny42IDc0LjggNzguOCBMIDgzIDkxIEggNzMuOCBMIDY2LjggODAgSCA2MyBWIDkxIEggNTUgViA2MCBaIE0gNjMgNjYuNSBWIDczLjYgSCA2OS41IEMgNzIuNiA3My42IDc0LjMgNzIuMiA3NC4zIDcwLjAgQyA3NC4zIDY3LjggNzIuNiA2Ni41IDY5LjUgNjYuNSBIIDYzIFoiCiAgICBmaWxsPSIjMTI5RkY3IgogICAgc3Ryb2tlPSIjNzhEMkZGIgogICAgc3Ryb2tlLXdpZHRoPSIwLjkiCiAgICBzdHJva2UtbGluZWpvaW49InJvdW5kIgogICAgZmlsdGVyPSJ1cmwoI2dsb3dSKSIKICAvPgoKICA8IS0tIEJvdHRvbSBSb3c6IDIgKFdhcm0gQ3JlYW0gV2hpdGUpIC0tPgogIDxwYXRoCiAgICBkPSJNIDg4IDcwLjIgQyA4OCA2My44IDkzLjEgNTkuNSAxMDAuOCA1OS41IEMgMTA4LjMgNTkuNSAxMTMuMiA2My40IDExMy4yIDY5LjIgQyAxMTMuMiA3NC4xIDEwOS43IDc3LjMgMTAyLjYgODEuMiBMIDk4LjIgODMuOCBIIDExMy42IFYgOTEgSCA4Ny42IFYgODUuMiBMIDk3LjYgNzguNiBDIDEwMy40IDc0LjggMTA1LjAgNzIuNiAxMDUuMCA3MC4wIEMgMTA1LjAgNjcuNiAxMDMuMyA2Ni4xIDEwMC40IDY2LjEgQyA5Ny4yIDY2LjEgOTUuMyA2OC4wIDk1LjEgNzEuMSBMIDg4IDcwLjIgWiIKICAgIGZpbGw9IiNGM0VGRTciCiAgICBzdHJva2U9IiNGRkZGRkYiCiAgICBzdHJva2Utd2lkdGg9IjAuNyIKICAgIHN0cm9rZS1saW5lam9pbj0icm91bmQiCiAgICBmaWx0ZXI9InVybCgjZ2xvdzIpIgogIC8+Cjwvc3ZnPgo=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap">
+<style>
+/* ==========================================================================
+   1. Tokens
+   ========================================================================== */
+@property --glow { syntax: '<color>'; inherits: true; initial-value: transparent; }
+
+:root {
+  color-scheme: dark;
+  --ink: #120d0c;
+  --bone: #f3efe7;
+  --font: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --pad: clamp(1.25rem, 3vw, 2.5rem);
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ==========================================================================
+   2. Base
+   ========================================================================== */
+html { height: 100%; scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: inherit; margin: 0; }
+body {
+  height: 100%; overflow: hidden; background: var(--ink); color: var(--bone);
+  font: 400 1rem/1.5 var(--font); -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+/* ==========================================================================
+   3. Stage: the neon sign
+   ========================================================================== */
+.stage { position: fixed; inset: 0; --glow: transparent; transition: --glow .7s ease, transform .5s var(--ease-out); box-shadow: inset 0 0 22vmax rgb(0 0 0 / .85); }
+.stage::before {                       /* colour spill from the hovered letter */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(50% 42% at 50% 47%, color-mix(in srgb, var(--glow) 26%, transparent), transparent 72%),
+    radial-gradient(60% 50% at 50% 48%, rgb(120 66 200 / .2), transparent 75%);
+}
+.logo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* the basement wall: purple mortar lines, lit only where the sign's light reaches */
+.wall {
+  position: absolute; inset: 0; pointer-events: none; animation: fade-in 2.2s ease .3s backwards;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='224' height='200'%3E%3Cpath d='M0 1H224M0 101H224M1 0V100M113 100V200' stroke='%23b042ff' stroke-opacity='.6' stroke-width='2.2' fill='none'/%3E%3C/svg%3E");
+  -webkit-mask-image: radial-gradient(68% 60% at 50% 48%, #000 12%, transparent 78%);
+  mask-image: radial-gradient(68% 60% at 50% 48%, #000 12%, transparent 78%);
+}
+/* page transition layers: colour flood grows out of the clicked letter, a staircase is drawn behind it */
+.flood {
+  position: absolute; inset: 0; pointer-events: none; background: var(--accent, var(--ink));
+  clip-path: circle(0 at var(--fx, 50%) var(--fy, 50%));
+  transition: clip-path 1.3s var(--ease-out) .1s, background-color .7s ease;
+}
+.flood.on { clip-path: circle(150vmax at var(--fx, 50%) var(--fy, 50%)); }
+.stairs { transform-origin: 0 0; overflow: visible; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; clip-path: circle(0 at var(--fx, 50%) var(--fy, 50%)); transition: opacity .5s, clip-path 1.3s var(--ease-out) .1s; }
+.stairs.on { opacity: 1; }          /* the staircase slides in from the top left */
+.flood.on ~ .stairs { clip-path: circle(150vmax at var(--fx, 50%) var(--fy, 50%)); }   /* stairs only show where the colour has reached */
+.stairs .flight { translate: var(--sx) var(--sy); opacity: 0; transition: translate 2s var(--ease-out) calc(.05s + var(--n) * .3s), opacity .8s ease calc(var(--n) * .3s); }
+.stairs.on .flight { translate: 0 0; opacity: 1; }
+
+.stairs:not(.on) .flight { transition-delay: 0s; }
+
+.rim { animation: fade-in 1.1s ease backwards; transition: opacity .5s; }
+.letter {
+  cursor: pointer; outline: none;
+  transform-box: fill-box; transform-origin: center;
+  transition: transform .3s var(--ease-out), opacity .45s, fill .9s ease, stroke .9s ease, stroke-width .9s ease;
+  animation: ignite 1.5s linear backwards, buzz 11s linear infinite;
+  animation-delay: calc(.6s + var(--i) * .3s), calc(4s + var(--i) * 1.7s);
+}
+.lit .letter { animation: buzz 11s linear infinite; animation-delay: calc(4s + var(--i) * 1.7s); }   /* ignition is one-time */
+.letter:hover, .letter:focus-visible, .letter.hot { transform: scale(1.04); }
+.letter:focus-visible { stroke: #fff; }
+.logo:has(.letter:hover, .letter:focus-visible, .letter.hot) .letter:not(:hover, :focus-visible, .hot) { opacity: .28; }
+.hit { stroke-width: 40px; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: all; cursor: pointer; }   /* a halo of fixed screen size around each letter */
+
+/* zoom states: heavy glow filters are dropped while scaling hundreds of times */
+.zooming .rim, .zooming .letter:not(.is-active) { opacity: 0; filter: none; }
+.zooming .letter { pointer-events: none; transform: none; animation: none; filter: none; }
+.zooming .hit, :where(:root:not([data-layout="neon"])) .hit { pointer-events: none; }
+/* the sign's letter morphs into the page letter: neon tube becomes an ink-outlined shape */
+.zooming .letter.is-active { fill: color-mix(in srgb, var(--ink) 14%, var(--accent)); stroke: var(--ink); stroke-width: 5.2; paint-order: stroke; transition: opacity .45s, fill .9s ease .35s, stroke .9s ease .35s, stroke-width .9s ease .35s; }
+
+.bar, .hint { position: absolute; z-index: 3; left: var(--pad); right: var(--pad); transition: opacity .4s ease; }
+.bar { top: calc(var(--pad) + env(safe-area-inset-top, 0px)); animation: fade-in 1s ease 2.2s backwards; }
+.brand strong { font-weight: 700; letter-spacing: -.01em; margin-right: .6rem; }
+.brand .tag { position: relative; display: inline-block; font-weight: 300; opacity: .65; white-space: pre; transition: color .6s ease, opacity .5s ease; }
+.brand .tag.on { opacity: 1; }
+.tag .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tag .chars { display: inline-block; white-space: pre; }
+.tag .chars.ghost { position: absolute; left: 0; top: 0; pointer-events: none; }
+.tag .ch { display: inline-block; font-style: normal; white-space: pre; }
+.hint {
+  bottom: calc(var(--pad) + env(safe-area-inset-bottom, 0px)); text-align: center;
+  font-weight: 300; opacity: .55; animation: hint 3.2s ease-in-out 2.6s infinite backwards;
+}
+.stage[data-mode="zoom"] .bar, .stage[data-mode="zoom"] .hint { opacity: 0; animation: none; }
+
+/* ==========================================================================
+   4. Project view (same layout, tinted with the clicked letter)
+   ========================================================================== */
+.project {
+  position: fixed; inset: 0; overflow: auto; display: grid; grid-template-rows: auto 1fr auto;
+  padding: var(--pad); padding-top: calc(var(--pad) + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom, 0px));
+  color: var(--ink);
+  opacity: 0; visibility: hidden;
+  transition: opacity .55s ease, visibility 0s .55s, transform .5s var(--ease-out);
+}
+.project.is-open { opacity: 1; visibility: visible; transition: opacity .55s ease, visibility 0s, transform .5s var(--ease-out); }
+.leaning { transition: none !important; }   /* while a scroll builds the screen follows it directly, then eases back */
+
+.back { font-weight: 600; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .35s var(--ease-out); }
+.back:hover { background-size: 100% 2px; }
+
+.content { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 2rem 4rem; align-items: center; align-content: center; padding-block: 2rem; }
+.title { font-size: clamp(3.25rem, min(11vw, calc(78vw / var(--len, 6))), 9.5rem); font-weight: 800; font-variation-settings: "wdth" 75; letter-spacing: -.035em; line-height: .92; overflow-wrap: anywhere; }
+.lead { margin-top: 1.5rem; max-width: 34ch; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.35; }
+
+.steps { list-style: none; counter-reset: step; margin-top: 2.25rem; max-width: 34rem; padding: 0; }
+.steps li {
+  counter-increment: step; margin-left: calc((var(--i) - 3) * 2.25rem); display: grid; grid-template-columns: 2.5rem 1fr; padding: .85rem 0;
+  border-top: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent); font-size: 1.15rem; font-weight: 500;
+}
+.steps li::before { content: counter(step); font-weight: 800; }
+.steps:empty { display: none; }
+.facts { margin-top: 2rem; max-width: 36rem; }
+.facts div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: .7rem 0; border-top: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent); }
+.facts dt { padding-top: .25rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.facts dd { margin: 0; font-size: 1.05rem; font-weight: 500; }
+.facts:empty { display: none; }
+
+.slot { height: 62vh; width: 100%; }   /* empty on purpose: the sign's letter lands here */
+.content.on .rise { animation: rise .85s var(--ease-out) backwards; animation-delay: calc(.3s + var(--i, 0) * 90ms); }
+
+.nav { display: flex; align-items: flex-start; gap: .6rem; list-style: none; padding: 0; }
+.nav li { padding-top: calc(var(--n) * .45rem); }      /* the buttons step down in reading order */
+.project.is-open .nav li { animation: drop .7s var(--ease-out) backwards; animation-delay: calc(.9s + var(--n) * .09s); }
+.nav a {
+  display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border: 2px solid var(--ink); border-radius: 50%;
+  color: var(--ink); font-weight: 700; text-decoration: none; transition: background-color .25s, color .25s, transform .35s var(--ease-out);
+}
+.nav a:hover { transform: translateY(-.25rem); }
+.nav a[aria-current] { background: var(--ink); color: var(--accent); }
+
+@media (max-width: 780px) {
+  .content { grid-template-columns: 1fr; gap: 1.5rem; }
+  .slot { order: -1; height: 20vh; }
+  .stairs.on { opacity: .2; }
+}
+
+/* ==========================================================================
+   5. Motion
+   ========================================================================== */
+@keyframes ignite  { 0% { opacity: 0 } 6% { opacity: .9 } 10% { opacity: .08 } 18% { opacity: 1 } 24% { opacity: .2 } 32% { opacity: .85 } 38% { opacity: .12 } 54%, 100% { opacity: 1 } }
+@keyframes fade-in { from { opacity: 0 } }
+@keyframes hint    { 0%, 100% { opacity: .25 } 50% { opacity: .65 } }
+@keyframes rise    { from { opacity: 0; transform: translateY(1.75rem) } }
+@keyframes drop    { from { opacity: 0; translate: 0 -1.5rem } }
+@keyframes buzz    { 0%, 90%, 100% { fill-opacity: 1; stroke-opacity: 1 } 91% { fill-opacity: .4; stroke-opacity: .3 } 92% { fill-opacity: 1; stroke-opacity: 1 } 94% { fill-opacity: .55; stroke-opacity: .5 } 94.6% { fill-opacity: 1; stroke-opacity: 1 } }
+
+.motion {
+  position: fixed; z-index: 10; top: calc(var(--pad) + env(safe-area-inset-top, 0px)); right: var(--pad);
+  padding: .35rem .85rem; border-radius: 99px; border: 1px solid rgb(243 239 231 / .3);
+  background: rgb(18 13 12 / .78); color: var(--bone); font-size: .85rem; font-weight: 500;
+}
+.sheet { position: fixed; inset: -45%; visibility: hidden; }   /* oversized, so the next page's colour never leaves a gap */
+.sheet > .preview { position: absolute; left: 23.684%; top: 23.684%; width: 52.632%; height: 52.632%; overflow: hidden; }   /* the viewport-sized middle of the sheet */
+.preview.scene { display: block; }
+.preview.neonview { background: #120d0c; }
+.preview .wall { display: block; }
+.preview .logo { pointer-events: none; }
+.preview-dark { position: absolute; inset: 0; pointer-events: none; background: rgb(2 3 5 / .985); }   /* the basement going dark as you arrive */
+.stage[data-mode="zoom"] .logo { z-index: 5; }                                                         /* opening or closing a page: the letter rides above the dark, the lamp and the chain */
+.lane { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }                      /* the staircase as drawn inside the next page, under its letter */
+.preview-letter { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }         /* the next page's letter, riding in with its colour */
+
+.step-body { fill: color-mix(in srgb, var(--ink) 15%, var(--accent)); stroke: var(--ink); stroke-width: 3.5; stroke-linejoin: round; }   /* the one staircase: a solid body, darker than the page */
+
+.snap .letter, .snap .rim { transition: none !important; }
+
+/* ==========================================================================
+   Puppet show home (default). The neon sign stays available as the other layout.
+   ========================================================================== */
+.scene { display: none; position: absolute; inset: 0; overflow: hidden; background: linear-gradient(#58b2ec, #9fd7f8 55%, #dff1ff); }
+.scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgb(20 50 90 / .3)); }   /* stage-light vignette */
+:where(:root:not([data-layout="neon"])) .scene { display: block; }
+:where(:root:not([data-layout="neon"])) .wall, :where(:root:not([data-layout="neon"])) .stage::before { display: none; }
+:where(:root:not([data-layout="neon"])) .stage { box-shadow: none; }
+:where(:root:not([data-layout="neon"])) .logo { pointer-events: none; }
+:where(:root:not([data-layout="neon"])) .letter { animation: none; filter: none; paint-order: stroke; }
+:where(:root[data-layout="puppet"]) .letter { stroke: #c8a06a; stroke-width: 22; }      /* starts as the cardboard rim ... */
+:where(:root[data-layout="stairs"]) .letter { stroke: #05070d; stroke-width: 3.4; }     /* ... or the dark outline, and shrinks into the page's ink outline */
+:where(:root:not([data-layout="neon"])) .letter:not(.is-active), :where(:root:not([data-layout="neon"])) .rim { opacity: 0; pointer-events: none; }
+[data-layout="puppet"] .brand { color: #1c2a3a; }
+[data-layout="puppet"] .hint { color: #fff; opacity: .85; text-shadow: 0 1px 4px rgb(0 20 50 / .5); }
+
+
+/* paper-cut sky: sun, clouds and waves */
+.sun { position: absolute; top: 5vh; right: 6vw; width: clamp(90px, 14vw, 190px); animation: spin 120s linear infinite; filter: drop-shadow(3px 7px 0 rgb(190 100 0 / .25)); }
+.cloud { position: absolute; left: var(--x); width: var(--w); animation: drift var(--dur) ease-in-out infinite alternate; filter: drop-shadow(0 9px 5px rgb(30 70 120 / .22)); }
+.cloud svg { display: block; width: 100%; overflow: visible; }
+.stick { position: absolute; left: 50%; top: 70%; z-index: -1; width: 7px; height: 100vh; margin-left: -3px; border-radius: 3px; background: linear-gradient(90deg, #8f5f2e, #d1a468 45%, #9a6a37); }
+.wave { overflow: visible; position: absolute; left: 0; bottom: -30px; max-width: none; animation: roll var(--roll) linear infinite, bob var(--dur) ease-in-out infinite alternate; filter: drop-shadow(0 -4px 5px rgb(0 30 70 / .3)); }
+.wave .board { stroke-width: 14; }
+
+/* each cutout hangs from one length of twisted yarn that comes from above the screen */
+.puppet { position: absolute; top: 0; list-style: none; transform-origin: var(--hook) 0; transition: translate 1.1s var(--ease-out), opacity .8s;
+  animation: sway var(--dur) ease-in-out var(--ph) infinite, fall 1.2s linear calc(var(--lag, .15s) + var(--i, 0) * .13s) backwards; }
+.strings {
+  position: relative; display: block; width: 5px; height: calc(var(--drop) + var(--lift) + 140px); margin: -140px 0 calc(var(--lift) * -1) calc(var(--hook) - 2.5px);   /* reaches above the screen, so it never shows a loose end */
+  border-radius: 3px; background: repeating-linear-gradient(58deg, #b72e5b 0 3px, #f58fb0 3px 5px);
+  box-shadow: inset 1px 0 rgb(0 0 0 / .3), inset -1px 0 rgb(255 255 255 / .3); filter: url(#fuzz);
+}
+.cutout { display: block; width: 100%; padding: 0; filter: drop-shadow(5px 9px 5px rgb(30 25 20 / .35)); transition: scale .35s var(--ease-out); }
+.cutout:hover, .cutout:focus-visible { scale: 1.05; }
+.cutout svg { display: block; width: 100%; height: auto; overflow: visible; }
+.board { fill: url(#corrugation); stroke: #a8743b; stroke-width: 22; stroke-linejoin: round; filter: url(#rough); }      /* cut cardboard */
+.paper { fill: #fbf7ee; stroke: #fbf7ee; stroke-width: 10; stroke-linejoin: round; filter: url(#rough); }              /* the paper edge around the paint */
+.paint { stroke: rgb(0 0 0 / .25); stroke-width: 1.2; }                                                               /* the painted letter */
+.grain { fill: #000; filter: url(#grain); opacity: .55; mix-blend-mode: multiply; pointer-events: none; }             /* speckled board showing through */
+.scene.away :is(.puppet, .standing) { translate: 0 -130vh; opacity: 0; }                                  /* the others are pulled up out of frame */
+.scene.away .standing.picked { translate: 0 0; opacity: 1; visibility: hidden; }
+.scene.away .puppet.picked { translate: 0 0; opacity: 1; }                       /* its yarn stays; the cutout itself falls away */
+@keyframes drift { from { translate: -6vw 0 } to { translate: 6vw 0 } }
+@keyframes bob   { from { transform: translateY(6px) } to { transform: translateY(-14px) } }                      /* up and down */
+@keyframes roll  { from { translate: calc(var(--period) * -1) 0 } to { translate: 0 0 } }                       /* and on, in one direction */
+@keyframes spin  { to { rotate: 360deg } }
+
+/* stairs home: the same staircase as the project pages, with the letters standing on its steps */
+.homestairs { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.homestairs .step-body { fill: #1d140d; stroke: #7a5a38; stroke-width: 3; }   /* old dark wood */
+.standing { position: absolute; list-style: none; transition: translate 1.1s var(--ease-out), opacity .8s; }
+.scene.stairhome { background: radial-gradient(80% 60% at 50% 30%, #231911, #0d0907 70%), #0d0907; }
+.scene.stairhome::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='72'%3E%3Cpath d='M0 1H150M0 37H150M1 0V36M76 36V72' stroke='%236a4a33' stroke-opacity='.6' stroke-width='1.6' fill='none'/%3E%3C/svg%3E"); }   /* brick wall */
+.fog { position: absolute; left: -20%; width: 140%; height: 45%; top: var(--y); background: radial-gradient(50% 50% at 50% 50%, rgb(200 170 120 / .08), transparent 70%); filter: blur(24px); animation: fogdrift var(--dur) ease-in-out infinite alternate; pointer-events: none; }
+
+.mote { position: absolute; left: var(--x); top: var(--y); width: 3px; height: 3px; border-radius: 50%; background: rgb(255 220 170 / .6); animation: mote var(--d) ease-in-out infinite alternate; pointer-events: none; }
+@keyframes fogdrift { from { translate: -6% 0 } to { translate: 6% 0 } }
+
+@keyframes mote { to { translate: 14px -46px; opacity: .15 } }
+
+/* the old basement light: off until the chain is pulled, then a pool of light and a beam follow the pointer */
+:root { --cord: clamp(60px, 14vh, 140px); }
+.shade, .lamp, .chain { display: none; }
+.shade { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; transition: opacity .6s; }   /* the darkness, with a spotlight cut out of it */
+:where(:root[data-layout="stairs"]) :is(.shade, .lamp, .chain) { display: block; }
+
+
+
+
+
+
+
+
+.stage[data-mode="zoom"] :is(.shade, .lamp, .chain) { opacity: 0; transition: opacity .5s; pointer-events: none; }
+.lamp { position: absolute; z-index: 3; top: -4px; left: 50%; width: 30px; margin-left: -15px; pointer-events: none; transition: opacity .5s; }   /* the bulb stays put */
+.cord { display: block; width: 3px; height: var(--cord); margin: 0 auto; background: #0a0908; }
+.socket { position: relative; z-index: 1; display: block; width: 18px; height: 20px; margin: 0 auto -3px; border-radius: 3px 3px 5px 5px; background: repeating-linear-gradient(180deg, #4a4540 0 3px, #2a2622 3px 5px); }
+.bulb { position: relative; display: block; width: 30px; height: 42px; border-radius: 50% 50% 48% 48% / 56% 56% 44% 44%; box-shadow: inset 0 0 6px rgb(0 0 0 / .6);
+  background: radial-gradient(circle at 50% 50%, rgb(255 246 216 / var(--power, 0)), rgb(255 198 110 / calc(var(--power, 0) * .9)) 55%, rgb(255 154 60 / calc(var(--power, 0) * .8))), radial-gradient(circle at 38% 30%, rgb(150 154 160 / .55), rgb(55 58 64 / .85)); }
+.bulb::before { content: ""; position: absolute; left: 50%; top: 42%; width: 10px; height: 14px; margin-left: -5px; border: 2px solid #ffe2a8; border-top: 0; border-radius: 0 0 50% 50%; opacity: var(--power, 0); filter: drop-shadow(0 0 3px #ffb347); }   /* the filament */
+.bulb::after { content: ""; position: absolute; left: 50%; top: 52%; width: 360px; height: 360px; margin: -180px 0 0 -180px; border-radius: 50%; pointer-events: none; mix-blend-mode: screen; opacity: var(--power, 0); background: radial-gradient(circle, rgb(255 205 130 / .6), rgb(255 150 60 / .16) 35%, transparent 65%); }   /* the halo */
+
+
+
+
+.chain { position: absolute; z-index: 4; top: 0; left: calc(50% + 34px); width: 24px; height: calc(var(--cord) + 96px); padding: 0; cursor: pointer; transition: translate .15s, opacity .5s; background: radial-gradient(circle, #8a8277 2px, transparent 2.6px) 50% 0 / 8px 8px repeat-y; }
+.chain::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; border: 3px solid #9a9184; }
+.chain:hover::after, .chain:focus-visible::after { border-color: #ffd9a0; box-shadow: 0 0 10px rgb(255 190 110 / .7); }
+.chain.pulled { translate: 0 14px; }
+.pipe { position: absolute; left: 0; right: 0; top: var(--y); height: 14px; background: linear-gradient(#6b5a4a, #2d241d 50%, #120e0b); box-shadow: 0 6px 10px rgb(0 0 0 / .5); pointer-events: none; }
+.pipe::before, .pipe::after { content: ""; position: absolute; top: -4px; width: 12px; height: 22px; background: #3a2e25; border-radius: 2px; }
+.pipe::before { left: 22%; }
+.pipe::after { left: 71%; }
+.web { position: absolute; top: 0; left: 0; width: clamp(90px, 14vw, 190px); opacity: .7; pointer-events: none; }
+
+/* arrows between the three home screens: sky (top), neon sign (middle), basement (bottom) */
+.hops { position: absolute; z-index: 4; left: var(--pad); top: 50%; display: grid; gap: 1.2rem; translate: 0 -50%; transition: opacity .4s; --hop: #f3efe7; }
+[data-layout="puppet"] .hops { --hop: #1c2a3a; }
+[data-layout="stairs"] .hops { --hop: #e8d3b0; }
+.stage[data-mode="zoom"] .hops { opacity: 0; pointer-events: none; }
+.hop { display: flex; align-items: center; gap: .65rem; padding: 0; color: var(--hop); font-weight: 600; font-size: .85rem; }
+.hop.up { --nudge: -4px; }
+.hop.down { --nudge: 4px; }
+.hop svg { width: 46px; height: 46px; padding: 11px; border: 2px solid currentColor; border-radius: 50%; background: rgb(0 0 0 / .28); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: hopbob 2.4s ease-in-out infinite; transition: background-color .3s; }
+
+/* scroll indicator on the letter pages: where you are among the five, what is up and down, and a ring that fills as a strong scroll builds */
+.scrollhint { position: fixed; right: var(--pad); top: 50%; translate: 0 -50%; display: grid; justify-items: center; gap: .45rem; opacity: .42; transition: opacity .35s; }
+.scrollhint:hover, .scrollhint.pulling { opacity: 1; }
+.sc-label { min-height: 1em; font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: 0; transition: opacity .3s; }
+.scrollhint:hover .sc-label, .scrollhint.pulling .sc-label { opacity: 1; }
+.sc-btn { --p: 0; position: relative; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border-radius: 50%; color: var(--ink); background: conic-gradient(var(--ink) calc(var(--p) * 360deg), rgb(18 13 12 / .2) 0); transition: opacity .3s; }
+.sc-btn::before { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: var(--accent); }
+.sc-btn svg { position: relative; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.sc-btn.up { --nudge: -3px; }
+.sc-btn.down { --nudge: 3px; }
+.sc-btn:disabled { opacity: .25; cursor: default; }
+.rail { display: grid; justify-items: center; gap: 6px; padding-block: .2rem; }
+.rail i { width: 5px; height: 5px; border-radius: 99px; background: rgb(18 13 12 / .3); transition: height .4s var(--ease-out), background-color .3s; }
+.rail i.on { height: 18px; background: var(--ink); }
+@media (max-width: 640px) { .sc-label { display: none; } .sc-btn { width: 26px; height: 26px; } }
+.hop:hover svg, .hop:focus-visible svg { background: rgb(0 0 0 / .5); }
+.hops { --pu: 0; --pd: 0; }   /* how far a scroll has built up, up and down: the arrow swells with it */
+.hop.up svg { scale: calc(1 + var(--pu) * .3); background: rgb(0 0 0 / calc(.28 + var(--pu) * .4)); }
+.hop.down svg { scale: calc(1 + var(--pd) * .3); background: rgb(0 0 0 / calc(.28 + var(--pd) * .4)); }
+.hop svg { transition: background-color .3s, scale .3s var(--ease-out); }
+@keyframes hopbob { 50% { translate: 0 calc(var(--nudge) * 1.5) } }
+@media (max-width: 640px) { .hop span { display: none; } }
+
+
+
+.scene.stairhome::after { display: none; }
+[data-layout="stairs"] .brand, [data-layout="stairs"] .hint { color: #e8d3b0; }
+.stairhome .paint { stroke: #0a0604; stroke-width: 3; stroke-linejoin: round; }
+.stairhome .cutout { filter: drop-shadow(0 6px 10px rgb(0 0 0 / .7)); }
+@media (max-width: 640px) {
+  .motion { font-size: .75rem; padding: .3rem .65rem; }
+}
+@keyframes sway  { 0%, 100% { rotate: -2.6deg } 50% { rotate: 2.6deg } }
+@keyframes fall  { 0% { translate: 0 -125vh; animation-timing-function: cubic-bezier(.55, 0, 1, .6) } 58% { translate: 0 0; animation-timing-function: cubic-bezier(.2, .7, .4, 1) }
+                   72% { translate: 0 16px; animation-timing-function: ease-in-out } 86% { translate: 0 -5px; animation-timing-function: ease-in-out } 100% { translate: 0 0 } }
+/* Reduced motion: follows the system setting by default, the .motion button overrides it */
+:root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after {
+  animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important; transition-delay: 0s !important;
+}
+</style>
+</head>
+
+<body>
+<div class="sheet" id="sheet" aria-hidden="true"><div class="preview" id="preview"></div></div>
+<main class="stage" id="stage" data-mode="home">
+  <div class="wall"></div>
+  <div class="scene" id="scene"></div>
+  <div class="flood" id="flood"></div>
+  <svg class="stairs" id="stairs" aria-hidden="true"><path pathLength="1"/></svg>
+  <header class="bar"><p class="brand"><strong>kldr2</strong><span class="tag" id="tag"><b class="sr">Software engineer</b><span class="chars" aria-hidden="true"></span></span></p></header>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 388" fill="none" id="logo" class="logo" role="group" aria-label="KLDR2 logo" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <filter id="kldrRimGlow" x="-16%" y="-16%" width="132%" height="132%">
+        <feGaussianBlur stdDeviation="5.5" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+      <filter id="glowK" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#B042FF" flood-opacity="0.88"/>
+      </filter>
+      <filter id="glowL" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#1CE39A" flood-opacity="0.88"/>
+      </filter>
+      <filter id="glowD" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#FA9819" flood-opacity="0.88"/>
+      </filter>
+      <filter id="glowR" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#14AAFF" flood-opacity="0.88"/>
+      </filter>
+      <filter id="glow2" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="0" dy="0" stdDeviation="6.5" flood-color="#FFF7E8" flood-opacity="0.65"/>
+      </filter>
+      <linearGradient id="bgCard" x1="20" y1="18" x2="430" y2="368" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#241D1B"/>
+        <stop offset="55%" stop-color="#1A1412"/>
+        <stop offset="100%" stop-color="#130E0D"/>
+      </linearGradient>
+      <linearGradient id="rimGrad" x1="16" y1="18" x2="440" y2="368" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#9A5CFF"/>
+        <stop offset="50%" stop-color="#7642C8"/>
+        <stop offset="100%" stop-color="#8C4FE8"/>
+      </linearGradient>
+    </defs>
+  
+    <!-- 2-stepped obsidian silhouette matching the reference shape -->
+    <path
+      d="M 88 20
+         H 226
+         A 48 48 0 0 1 274 68
+         V 74
+         A 14 14 0 0 0 288 88
+         H 314
+         A 44 44 0 0 1 358 132
+         V 164
+         A 14 14 0 0 0 372 178
+         H 392
+         A 48 48 0 0 1 440 226
+         V 300
+         A 68 68 0 0 1 372 368
+         H 88
+         A 68 68 0 0 1 20 300
+         V 88
+         A 68 68 0 0 1 88 20
+         Z"
+      fill="url(#bgCard)"
+      stroke="url(#rimGrad)"
+      stroke-width="4.5"
+      filter="url(#kldrRimGlow)" class="rim"
+    />
+  
+    <!-- Top Row: K (Purple) -->
+    <path
+      d="M 64 56 H 93 V 104 L 132 56 H 166 L 120 111 L 168 174 H 133 L 93 122 V 174 H 64 V 56 Z"
+      fill="#A535FF"
+      stroke="#E4A8FF"
+      stroke-width="2.6"
+      stroke-linejoin="round"
+      filter="url(#glowK)" class="letter" data-letter="k" style="--i:0" tabindex="0" role="link"
+    />
+  
+    <!-- Top Row: L (Mint Green) -->
+    <path
+      d="M 182 56 H 212 V 147 H 267 V 174 H 182 V 56 Z"
+      fill="#18DE97"
+      stroke="#8CFCD5"
+      stroke-width="2.6"
+      stroke-linejoin="round"
+      filter="url(#glowL)" class="letter" data-letter="l" style="--i:1" tabindex="0" role="link"
+    />
+  
+    <!-- Bottom Row: D (Amber Orange) -->
+    <path
+      fill-rule="evenodd"
+      d="M 64 205 H 114 C 151 205 173 227 173 264 C 173 301 151 323 114 323 H 64 V 205 Z M 94 231 V 297 H 112 C 132 297 143 285 143 264 C 143 243 132 231 112 231 H 94 Z"
+      fill="#F59316"
+      stroke="#FFD07D"
+      stroke-width="2.6"
+      stroke-linejoin="round"
+      filter="url(#glowD)" class="letter" data-letter="d" style="--i:2" tabindex="0" role="link"
+    />
+  
+    <!-- Bottom Row: R (Electric Cyan-Blue) -->
+    <path
+      fill-rule="evenodd"
+      d="M 182 205 H 239 C 267 205 284 220 284 243 C 284 260 274 273 257 278 L 287 323 H 253 L 227 283 H 212 V 323 H 182 V 205 Z M 212 229 V 258 H 236 C 248 258 255 253 255 243.5 C 255 234 248 229 236 229 H 212 Z"
+      fill="#129FF7"
+      stroke="#80D7FF"
+      stroke-width="2.6"
+      stroke-linejoin="round"
+      filter="url(#glowR)" class="letter" data-letter="r" style="--i:3" tabindex="0" role="link"
+    />
+  
+    <!-- Bottom Row: 2 (Warm Cream White) -->
+    <path
+      d="M 299 246 C 299 221 319 203 348 203 C 377 203 396 218 396 241 C 396 260 383 272 355 287 L 338 297 H 398 V 323 H 297 V 302 L 336 277 C 358 263 365 254 365 243.5 C 365 234 358 228 347 228 C 334 228 327 236 326 248 L 299 246 Z"
+      fill="#F3EFE7"
+      stroke="#FFFFFF"
+      stroke-width="1.6"
+      stroke-linejoin="round"
+      filter="url(#glow2)" class="letter" data-letter="2" style="--i:4" tabindex="0" role="link"
+    />
+  </svg>
+  <canvas class="shade" id="shade" aria-hidden="true"></canvas>
+  <div class="lamp" id="lamp" aria-hidden="true"><span class="cord"></span><span class="socket"></span><span class="bulb"></span></div>
+  <button class="chain" id="chain" type="button" aria-pressed="false" aria-label="Pull the chain to switch the light on or off"></button>
+  <nav class="hops" id="hops" aria-label="Home screens"></nav>
+  <p class="hint">Click a letter to open a project</p>
+</main>
+
+<section class="project" id="project" aria-live="polite" inert>
+  <header><button class="back" id="back" type="button">Back to the sign</button></header>
+  <div class="content" id="content">
+    <div>
+      <h1 class="title rise" id="title" style="--i:0"></h1>
+      <p class="lead rise" id="lead" style="--i:1"></p>
+      <ol class="steps" id="steps"></ol>
+      <dl class="facts" id="facts"></dl>
+    </div>
+    <div class="slot" id="slot" aria-hidden="true"></div>
+  </div>
+  <nav aria-label="Projects"><ul class="nav" id="nav"></ul></nav>
+  <aside class="scrollhint" id="scrollhint"></aside>
+</section>
+
+<button class="motion" id="motion" type="button" aria-pressed="true">Animations on</button>
+
+
+<script>
+/* ==========================================================================
+   A. Content: one entry per letter. Add a project by filling in its entry.
+   Letters appear in ORDER below, because integer-like keys such as '2' would
+   otherwise sort first.
+   ========================================================================== */
+const SOON = { title: 'Coming soon', lead: 'This letter is lit and waiting for a project. Try another one in the meantime.', steps: [] };
+
+const ORDER = ['k', 'l', 'd', 'r', '2'];
+
+const PROJECTS = {
+  k:  { letter: 'K', color: '#A535FF',
+        title: 'kldr2', label: 'About', lead: 'A software engineering student focused on AI and data. kldr2 is my online handle, short for kelder, the Dutch word for basement, which is why this sign has stairs. Every letter is a project.', steps: [],
+        facts: [['Focus', 'Software engineering, AI and data-driven business'], ['Minor', 'Digital forensics'], ['Languages', 'Dutch (native), English (C1)'], ['Approach', 'Analytical, curious, a team player, always after structural, inventive IT solutions']] },
+  l:  { letter: 'L', color: '#18DE97',
+        title: 'LoopBooth', lead: 'A collaborative, browser-based dubbing studio.',
+        steps: ['Split videos into lines', 'Assign takes', 'Export finished dubs'] },
+  d:  { letter: 'D', color: '#F59316',  ...SOON },
+  r:  { letter: 'R', color: '#129FF7', ...SOON },
+  '2': { letter: '2', color: '#F3EFE7', ...SOON },
+};
+
+/* ==========================================================================
+   B. Camera: the logo is a full-screen SVG, zooming = animating its viewBox
+   ========================================================================== */
+const $ = (id) => document.getElementById(id);
+const stage = $('stage'), logo = $('logo'), project = $('project'), content = $('content');
+const letters = [...logo.querySelectorAll('.letter')];
+/* Motion follows the system's reduced-motion setting by default; the button overrides it. */
+const root = document.documentElement, motionBtn = $('motion');
+let saved = null; try { saved = localStorage.getItem('kldr2-motion'); } catch (e) { /* storage unavailable */ }
+const setMotion = (mode) => {
+  root.dataset.motion = mode; motionBtn.setAttribute('aria-pressed', String(mode === 'full'));
+  motionBtn.textContent = mode === 'full' ? 'Animations on' : 'Animations off';
+};
+setMotion(saved || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduce' : 'full'));
+motionBtn.addEventListener('click', () => {
+  const next = root.dataset.motion === 'full' ? 'reduce' : 'full'; setMotion(next);
+  try { localStorage.setItem('kldr2-motion', next); } catch (e) { /* ignore */ }
+});
+const reduced = () => root.dataset.motion === 'reduce';
+
+/* The tagline next to the brand turns into the title of the letter you point at, and takes a hint of its colour. */
+const brandEl = stage.querySelector('.brand'), tag = $('tag'), TAGLINE = 'Software engineer';
+let tagText = TAGLINE;
+const tagChars = (text) => {
+  const el = document.createElement('span');
+  el.className = 'chars'; el.setAttribute('aria-hidden', 'true');
+  el.append(...[...text].map((c) => Object.assign(document.createElement('i'), { className: 'ch', textContent: c })));
+  return el;
+};
+function setTag(text, key) {
+  tag.classList.toggle('on', Boolean(key));
+  tag.style.color = key ? `color-mix(in srgb, ${PROJECTS[key].color} 50%, ${getComputedStyle(brandEl).color})` : '';
+  if (text === tagText) return;
+  tagText = text;
+  const old = tag.querySelector('.chars:not(.ghost)'), next = tagChars(text);
+  tag.querySelector('.sr').textContent = text;
+  tag.querySelectorAll('.ghost').forEach((g) => g.remove());                 // a hover that arrives before the last one has finished
+  if (reduced()) { old?.replaceWith(next); return; }
+  if (old) {                                                                 // the old letters lift away while the new ones rise in
+    old.classList.add('ghost');
+    [...old.children].forEach((c, i) => c.animate([{ opacity: 1, transform: 'none', filter: 'none' }, { opacity: 0, transform: 'translateY(-.55em)', filter: 'blur(3px)' }], { duration: 260, delay: i * 14, easing: 'ease-in', fill: 'forwards' }));
+    setTimeout(() => old.remove(), 260 + old.children.length * 14 + 60);
+  }
+  tag.append(next);
+  [...next.children].forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(.6em)', filter: 'blur(4px)' }, { opacity: 1, transform: 'none', filter: 'none' }], { duration: 480, delay: 120 + i * 24, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
+}
+let tagTimer = 0;
+const hoverTag = (key) => {                      // leaving waits a beat, so sliding from one letter to the next is one change, not two
+  clearTimeout(tagTimer);
+  const apply = () => setTag(key ? (PROJECTS[key].label ?? PROJECTS[key].title) : TAGLINE, key);
+  if (key) apply(); else tagTimer = setTimeout(apply, 90);
+};
+tag.querySelector('.chars').replaceWith(tagChars(TAGLINE));
+
+const homeBox = () => {                     // logo centred, ~85% of the screen
+  const aspect = innerWidth / innerHeight, w = Math.max(535, 497 * aspect);
+  return { cx: 230, cy: 194, w };
+};
+const applyBox = ({ cx, cy, w }) => {
+  const h = (w * innerHeight) / innerWidth;
+  logo.setAttribute('viewBox', `${cx - w / 2} ${cy - h / 2} ${w} ${h}`);
+};
+const art = (key) => logo.querySelector(`.letter[data-letter="${key}"]`);
+
+/* Where the letter rests on its project page: the empty #slot in the layout. */
+const boxFor = (key, r) => {                     // camera box that puts the letter inside screen rect r
+  const b = art(key).getBBox();
+  const s = Math.min(r.height / b.height, r.width / b.width);          // screen px per logo unit
+  return { cx: b.x + b.width / 2 + (innerWidth / 2 - (r.left + r.width / 2)) / s,
+           cy: b.y + b.height / 2 + (innerHeight / 2 - (r.top + r.height / 2)) / s,
+           w: innerWidth / s };
+};
+const pageBox = (key) => boxFor(key, $('slot').getBoundingClientRect());
+const aboveSlot = () => { const r = $('slot').getBoundingClientRect(); return { left: r.left, top: -(r.height + 90), width: r.width, height: r.height }; };
+const startBox = (key) => (root.dataset.layout === 'puppet' ? boxFor(key, aboveSlot()) : root.dataset.layout === 'stairs' ? boxFor(key, puppetRect(key)) : homeBox());
+const fall = (t) => {                            // gravity, then a few bounces, starting a moment in
+  let u = Math.min(1, Math.max(0, (t - .1) / .9)); const n = 7.5625, d = 2.75;
+  if (u < 1 / d) return n * u * u;
+  if (u < 2 / d) return n * (u -= 1.5 / d) * u + .75;
+  if (u < 2.5 / d) return n * (u -= 2.25 / d) * u + .9375;
+  return n * (u -= 2.625 / d) * u + .984375;
+};
+const floodOrigin = (key) => {                   // where the page colour starts to spread: the clicked letter
+  if (root.dataset.layout !== 'puppet') return screenPos(key, startBox(key));
+  const r = puppetRect(key); return [(r.left + r.width / 2) / innerWidth, (r.top + r.height / 2) / innerHeight];
+};
+const FALL_FRAMES = [{ translate: '0 -125vh', offset: 0, easing: 'cubic-bezier(.55,0,1,.6)' }, { translate: '0 0', offset: .58, easing: 'cubic-bezier(.2,.7,.4,1)' },
+                     { translate: '0 16px', offset: .72, easing: 'ease-in-out' }, { translate: '0 -5px', offset: .86, easing: 'ease-in-out' }, { translate: '0 0', offset: 1 }];
+function dropCutout(key) {                       // the pressed cutout is cut loose and falls away while its yarn is pulled back up
+  const li = scene.querySelector(`[data-key="${key}"]`), btn = li.querySelector('.cutout'), yarn = li.querySelector('.strings');
+  if (reduced()) { btn.style.visibility = 'hidden'; yarn.style.visibility = 'hidden'; return; }
+  btn.animate([{ translate: '0 0', rotate: '0deg' }, { translate: `0 ${innerHeight * 1.3}px`, rotate: `${ORDER.indexOf(key) % 2 ? 16 : -16}deg` }], { duration: 750, easing: 'cubic-bezier(.55,0,.9,.5)', fill: 'forwards' });
+  yarn.animate([{ translate: '0 0' }, { translate: '0 -130vh' }], { duration: 700, delay: 60, easing: 'cubic-bezier(.5,0,.9,.45)', fill: 'forwards' });
+}
+/* Normalised screen position of a letter's centre for a given camera box. */
+const screenPos = (key, box) => {
+  const b = art(key).getBBox(), h = (box.w * innerHeight) / innerWidth;
+  return [.5 + (b.x + b.width / 2 - box.cx) / box.w, .5 + (b.y + b.height / 2 - box.cy) / h];
+};
+/* t = 0: whole sign. t = 1: the letter sits in its page slot. The letter's
+   centre slides in a straight line across the screen while the camera zooms. */
+const camera = (key, t) => {
+  const from = startBox(key), to = pageBox(key), b = art(key).getBBox();
+  const w = from.w * Math.pow(to.w / from.w, t), h = (w * innerHeight) / innerWidth;
+  const [x0, y0] = screenPos(key, from), [x1, y1] = screenPos(key, to);
+  return { cx: b.x + b.width / 2 - w * (x0 + (x1 - x0) * t - .5),
+           cy: b.y + b.height / 2 - h * (y0 + (y1 - y0) * (fallMode ? fall(t) : t) - .5), w };
+};
+const ease = (t) => (t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+const tween = (from, to, ms, onFrame, curve = ease) => new Promise((done) => {
+  if (reduced()) { onFrame(to); return done(); }
+  const t0 = performance.now();
+  const step = (now) => {
+    const t = Math.min(1, (now - t0) / ms);
+    onFrame(from + (to - from) * curve(t));
+    t < 1 ? requestAnimationFrame(step) : done();
+  };
+  requestAnimationFrame(step);
+});
+
+/* ==========================================================================
+   C. Project view
+   ========================================================================== */
+const nav = $('nav');
+ORDER.forEach((key, n) => {
+  const p = PROJECTS[key];
+  const li = document.createElement('li'), a = document.createElement('a');
+  a.href = `#${key}`; a.textContent = p.letter; a.dataset.key = key; a.setAttribute('aria-label', `Open ${p.title === 'Coming soon' ? 'letter ' + p.letter : p.title}`);
+  li.style.setProperty('--n', n); li.append(a); nav.append(li);
+});
+
+function fillContent(scope, key) {               // the words of a page, written into the live page or into an invisible copy of it
+  const p = PROJECTS[key], at = (id) => (scope === document ? $(id) : scope.querySelector(`#${id}`));
+  at('title').textContent = p.title;
+  at('title').style.setProperty('--len', Math.max(...p.title.split(' ').map((w) => w.length)));   // the longest word sets the size, so a title never breaks in the middle of a word
+  at('lead').textContent = p.lead;
+  at('steps').replaceChildren(...p.steps.map((text, i) => {
+    const li = document.createElement('li');
+    li.className = 'rise'; li.style.setProperty('--i', i + 3); li.textContent = text;
+    return li;
+  }));
+  at('facts').replaceChildren(...(p.facts ?? []).map(([label, value], i) => {
+    const row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+    row.className = 'rise'; row.style.setProperty('--i', i + 3); dt.textContent = label; dd.textContent = value;
+    row.append(dt, dd);
+    return row;
+  }));
+}
+function paint(key) {
+  const p = PROJECTS[key];
+  document.documentElement.style.setProperty('--accent', p.color);
+  fillContent(document, key);
+  nav.querySelectorAll('a').forEach((a) => (a.dataset.key === key ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  letters.forEach((l) => l.classList.toggle('is-active', l.dataset.letter === key));
+  renderScrollHint(key);
+  document.title = `${p.title} – kldr2`;
+  content.classList.remove('on'); void content.offsetWidth; content.classList.add('on');
+}
+const setOpen = (open) => { project.classList.toggle('is-open', open); project.inert = !open; };
+
+/* The one staircase: a solid body of small steps with a flat bottom. Every project page looks at a different part
+   of it, and during a transition it stays put in the world while the camera walks past it. */
+const stairs = $('stairs'), flood = $('flood'), SVG_NS = 'http://www.w3.org/2000/svg';
+const ns = (tag, attrs = {}) => Object.entries(attrs).reduce((el, [a, v]) => (el.setAttribute(a, v), el), document.createElementNS(SVG_NS, tag));
+const WINDOWS = [[0, .24], [.35, .3], [.7, .2], [.15, .27], [.5, .22]];     // per page: [phase along the steps, how far the stair sits down]
+const stairGrid = (W, H) => (W < H ? [W / 6, H / 12] : [W / 12, H / 12]);   // step run and rise: small steps, sloped like the screen
+const windowOf = (key) => {                                                 // world position of the page's top-left corner
+  const [r, s] = stairGrid(innerWidth, innerHeight), i = ORDER.indexOf(key), [phase, down] = WINDOWS[i], ox = i * 1.5 * innerWidth + phase * r;
+  return [ox, (s / r) * ox + down * innerHeight];
+};
+const stairPts = (ox, oy, x0, x1, r, s) => {                                // the step profile in window coordinates
+  const pts = [];
+  for (let k = Math.floor(x0 / r); k <= Math.ceil(x1 / r); k++) pts.push([k * r - ox, k * s - oy], [(k + 1) * r - ox, k * s - oy]);
+  return pts;
+};
+const band = (pts, floor) => `M${pts.map(([x, y]) => `${x} ${y}`).join('L')}L${pts[pts.length - 1][0]} ${floor}L${pts[0][0]} ${floor}Z`;
+function drawStair(svg, ox, oy, r, s, x0, x1, floor) {                      // world x range x0..x1 seen from window (ox, oy)
+  const g = ns('g', { class: 'flight' });
+  svg.setAttribute('viewBox', `0 0 ${innerWidth} ${innerHeight}`);
+  g.append(ns('path', { class: 'step-body', d: band(stairPts(ox, oy, x0, x1, r, s), floor) }));
+  svg.replaceChildren(g);
+  return g;
+}
+function layoutStairs(key) {
+  const W = innerWidth, H = innerHeight, [r, s] = stairGrid(W, H), [ox, oy] = windowOf(key);
+  const g = drawStair(stairs, ox, oy, r, s, ox - r, ox + W + r, H + 400);
+  g.style.cssText = `--sx:${-W * .35}px;--sy:${-H * .35}px`;                // enters from the top left
+  void stairs.getBoundingClientRect();                                       // commit the start state so the slide-in transitions
+}
+
+/* Switching letters on a project page: the camera walks. The page leaves one corner, the next page's colour
+   arrives from the other, and a staircase that stands still sweeps past in front. */
+const sheet = $('sheet');
+function walkFrames(from, to, bobAmount = 6) {                  // a diagonal glide with a footstep bob, like going down or up stairs
+  const N = 60, steps = 4;
+  return Array.from({ length: N + 1 }, (_, i) => {
+    const t = i / N, e = (1 - Math.cos(Math.PI * t)) / 2, bob = Math.sin(t * Math.PI * steps * 2) * Math.sin(t * Math.PI) * bobAmount;
+    return { translate: `${from[0] + (to[0] - from[0]) * e}px ${from[1] + (to[1] - from[1]) * e + bob}px`, offset: t, easing: 'linear' };
+  });
+}
+function relativeFrames([aFrom, aTo], [bFrom, bTo]) {   // how far a moves across b, frame by frame (the footstep bob is the same for both and cancels)
+  const fa = walkFrames(aFrom, aTo), fb = walkFrames(bFrom, bTo), xy = (f) => f.translate.split(' ').map(parseFloat);
+  return fa.map((f, i) => { const [ax, ay] = xy(f), [bx, by] = xy(fb[i]); return { translate: `${ax - bx}px ${ay - by}px`, offset: f.offset, easing: 'linear' }; });
+}
+const TRAVEL = 1900;                              // every page and screen change takes the same time
+const stepTo = (el, from, to, ms = TRAVEL, bob = 6) => el.animate(walkFrames(from, to, bob), { duration: ms, fill: 'both' }).finished;
+
+/* ==========================================================================
+   Home layouts built on the cutout idea: a puppet show (paper-cut sky, cardboard letters hanging from yarn) and
+   a stairs home (the project pages' staircase with the letters standing on its steps).
+   ========================================================================== */
+const scene = $('scene'), puppetCache = {};
+let sceneAge = 0;                                // seconds a screen's looping motion has already run when it is built, so travel previews and real screens match
+const LOBES = [[18, 36, 15], [36, 27, 19], [58, 25, 21], [78, 34, 16], [50, 38, 17]];   // cloud circles: cx, cy, r in a 100 x 56 box
+const CLOUDS = [[2, 14, 24, 70, .1], [40, 22, 18, 90, .5], [66, 12, 26, 80, .8], [18, 40, 20, 100, .3], [58, 48, 24, 85, .6], [84, 36, 18, 95, .2]];   // x vw, top %, width vw, seconds, phase
+const WAVES = [{ k: 1.25, depth: .15, fill: '#4a8fd0', roll: 30, dur: 5.2 }, { k: 1, depth: .095, fill: '#2f6cb0', roll: 21, dur: 4.4 }, { k: .8, depth: .045, fill: '#1f4c8a', roll: 14, dur: 3.7 }];
+const puppetRect = (key) => (puppetCache[key] ||= scene.querySelector(`[data-key="${key}"] .paint`).getBoundingClientRect());
+
+function cloud() {                               // a cardboard cutout: corrugated board, cream paper edge, white paint, speckle
+  const svg = ns('svg', { viewBox: '-8 -8 116 72' });
+  const shapes = () => [...LOBES.map(([cx, cy, r]) => ns('circle', { cx, cy, r })), ns('rect', { x: 6, y: 34, width: 88, height: 18, rx: 9 })];
+  const layer = (style, filter) => { const g = ns('g', { style }); if (filter) g.setAttribute('filter', `url(#${filter})`); g.append(...shapes()); return g; };
+  svg.append(layer('fill:url(#corrugation);stroke:#a8743b;stroke-width:12;stroke-linejoin:round', 'roughSoft'), layer('fill:#fbf7ee;stroke:#fbf7ee;stroke-width:5', 'roughSoft'),
+             layer('fill:#fff'), ns('rect', { x: 10, y: 44, width: 80, height: 8, rx: 4, fill: '#e3f0fa' }), layer('fill:#000;opacity:.35;mix-blend-mode:multiply', 'grain'));
+  return svg;
+}
+function sun() {
+  const svg = ns('svg', { class: 'sun', viewBox: '-50 -50 100 100' });
+  svg.style.animationDelay = `${-sceneAge}s`;
+  for (let i = 0; i < 14; i++) svg.append(ns('polygon', { points: '-6,-30 0,-48 6,-30', fill: '#ffd23f', stroke: '#e39a12', 'stroke-width': 1.6, 'stroke-linejoin': 'round', transform: `rotate(${(i * 360) / 14})` }));
+  svg.append(ns('circle', { r: 28, fill: '#ffe066', stroke: '#e39a12', 'stroke-width': 1.8 }), ns('circle', { r: 20, fill: '#fff09a', opacity: .7 }));
+  return svg;
+}
+function wave({ k, depth, fill, roll, dur }, W, H, i) {   // cardboard swells: a long gentle rise and a steeper face, repeating
+  const P = Math.max(170, W * .17) * k, A = Math.max(16, H * .028) * k, pad = 24, w = W + 2 * P, h = pad + A + H * depth + 60, n = Math.ceil(w / P) + 1;
+  const crest = (dy) => `M0 ${pad + A + dy}` + `c${.3 * P} 0 ${.25 * P} ${-A} ${.62 * P} ${-A}c${.1 * P} 0 ${.15 * P} ${A} ${.38 * P} ${A}`.repeat(n);
+  const d = `${crest(0)}V${h}H0Z`, svg = ns('svg', { class: 'wave', width: w, height: h, viewBox: `0 0 ${w} ${h}` });
+  svg.style.cssText = `--period:${P}px;--roll:${roll}s;--dur:${dur}s;animation-delay:${-i * 3.1 - sceneAge}s,${-i * 1.3 - sceneAge}s`;
+  svg.append(ns('path', { class: 'board', d }), ns('path', { d, fill }), ns('path', { class: 'grain', d }),
+             ns('path', { d: crest(A * .5), fill: 'none', stroke: 'rgb(255 255 255 / .38)', 'stroke-width': 3 }),
+             ns('path', { d: crest(A * 1.05), fill: 'none', stroke: 'rgb(255 255 255 / .2)', 'stroke-width': 3 }));
+  return svg;
+}
+function hookOf(src, b) {                        // where the yarn ties on: the top-most solid part of the letter
+  if (!src.isPointInFill) return [b.x + b.width / 2, b.y];
+  for (let y = b.y + 1; y < b.y + b.height; y += 1.5) {
+    const xs = [];
+    for (let x = b.x; x <= b.x + b.width; x += 1.5) if (src.isPointInFill(new DOMPoint(x, y))) xs.push(x);
+    if (xs.length) { const end = xs.findIndex((x, j) => xs[j + 1] - x > 2); return [(xs[0] + xs[end < 0 ? xs.length - 1 : end]) / 2, y + 3]; }
+  }
+  return [b.x + b.width / 2, b.y];
+}
+
+function letterButton(key, h, pad, board) {      // a clickable letter: a cardboard cutout (board) or a flat painted letter
+  const p = PROJECTS[key], src = art(key), b = src.getBBox(), d = src.getAttribute('d'), vw = b.width + 2 * pad, vh = b.height + 2 * pad;
+  const btn = document.createElement('button'), face = ns('svg', { viewBox: `${b.x - pad} ${b.y - pad} ${vw} ${vh}` });
+  btn.className = 'cutout'; btn.type = 'button';
+  btn.setAttribute('aria-label', `Open ${p.title === 'Coming soon' ? 'letter ' + p.letter : p.title}`);
+  if (board) face.append(ns('path', { class: 'board', d }), ns('path', { class: 'paper', d }));
+  face.append(ns('path', { class: 'paint', d, fill: p.color }));
+  if (board) face.append(ns('path', { class: 'grain', d }));
+  btn.append(face);
+  ['pointerenter', 'focus'].forEach((t) => btn.addEventListener(t, () => hoverTag(key)));
+  ['pointerleave', 'blur'].forEach((t) => btn.addEventListener(t, () => hoverTag(null)));
+  btn.addEventListener('click', () => { hoverTag(null); location.hash = key; });
+  return { btn, b, src, vw, vh, w: (h * vw) / vh };
+}
+
+function buildScene(target = scene) {                          // puppet show
+  const W = innerWidth, H = innerHeight, pad = 18;
+  Object.keys(puppetCache).forEach((k) => delete puppetCache[k]);
+  const clouds = CLOUDS.map(([x, top, w, dur, phase]) => {
+    const c = document.createElement('i');
+    c.className = 'cloud'; c.style.cssText = `--x:${x}vw;top:${top}%;--w:${w}vw;--dur:${dur}s;animation-delay:${-phase * dur - sceneAge}s`;
+    c.append(cloud(), Object.assign(document.createElement('span'), { className: 'stick' }));        // held up from below, like a puppet-show prop
+    return c;
+  });
+  const defs = ns('svg', { width: 0, height: 0, 'aria-hidden': 'true' });          // corrugated board, rough cut edge, speckle, fuzzy yarn
+  defs.innerHTML = '<defs><pattern id="corrugation" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><rect width="7" height="7" fill="#c99a62"/><rect width="3" height="7" fill="#b98853"/></pattern><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter><filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 1.6 -.55" result="speck"/><feComposite in="speck" in2="SourceAlpha" operator="in"/></filter><filter id="roughSoft"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter><filter id="fuzz"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter></defs>';
+  const h = Math.min(H * .3, W * .235, 290), base = H * .12;                         // sized by the screen, spaced like the first design
+  const step = Math.max(.12 * h, Math.min(.32 * h, (H * .78 - h - base) / 4));      // each one hangs lower than the last
+  const puppets = ORDER.map((key, i) => {
+    const { btn, b, src, vw, vh, w } = letterButton(key, h, pad, true), [hx, hy] = hookOf(src, b);
+    const fx = (hx - (b.x - pad)) / vw, x = W * (.12 + i * .19), li = document.createElement('li'), yarn = document.createElement('div');
+    li.className = 'puppet'; li.dataset.key = key;
+    li.style.cssText = `left:${x - fx * w}px;width:${w}px;--i:${i};--hook:${fx * 100}%;--drop:${base + step * i}px;--lift:${((hy - (b.y - pad)) / vh) * h}px;--dur:${3.4 + i * .5}s;--ph:${-i * 1.1 - sceneAge}s`;
+    yarn.className = 'strings';
+    li.append(yarn, btn);
+    return li;
+  });
+  target.replaceChildren(sun(), ...clouds, defs, ...puppets, ...WAVES.map((wv, i) => wave(wv, W, H, i)));
+}
+
+/* Stairs home: the page staircase at a larger size so a letter can stand on every step. Opening a letter shrinks that
+   very staircase into the project page's one, so the stairs carry over instead of being covered. */
+const STAIR_HOME = { fill: '#1d140d', stroke: '#7a5a38', glow: 'none' };
+const tintOf = (c) => `color-mix(in srgb, #120d0c 15%, ${c})`;
+function stairHome() {
+  const W = innerWidth, H = innerHeight, [r, s] = stairGrid(W, H), k = Math.min(1.7, W / (5 * r)), x0 = (W - 5 * r * k) / 2, y0 = H * .33;
+  return { k, r: r * k, s: s * k, x0, y0, hl: Math.min(H * .2, r * k * .95), ox: -x0, oy: -y0 };
+}
+function cobweb() {
+  const svg = ns('svg', { class: 'web', viewBox: '0 0 150 150' }), pt = (a, r) => [r * Math.cos(a), r * Math.sin(a)].map((v) => v.toFixed(1));
+  const spokes = [0, 1, 2, 3, 4].map((i) => .06 + (i * (Math.PI / 2 - .12)) / 4), stroke = 'rgb(235 225 205 / .4)';
+  spokes.forEach((a) => svg.append(ns('path', { d: `M0 0L${pt(a, 145).join(' ')}`, stroke, fill: 'none' })));
+  [38, 72, 106, 140].forEach((r) => svg.append(ns('path', { fill: 'none', stroke, d: `M${pt(spokes[0], r).join(' ')}` + spokes.slice(1).map((a, i) => `Q${pt((a + spokes[i]) / 2, r * .84).join(' ')} ${pt(a, r).join(' ')}`).join('') })));
+  return svg;
+}
+function buildStairHome(target = scene) {                      // an old basement: brick, pipes, a cobweb, dust, and the staircase with a letter on each step
+  const W = innerWidth, H = innerHeight, hm = stairHome(), svg = ns('svg', { class: 'homestairs' });
+  Object.keys(puppetCache).forEach((k) => delete puppetCache[k]);
+  drawStair(svg, hm.ox, hm.oy, hm.r, hm.s, hm.ox - hm.r, hm.ox + W + hm.r, H + 400);
+  const make = (tag, cls, css) => { const el = document.createElement(tag); el.className = cls; el.style.cssText = css; return el; };
+  const fogs = [[8, 14], [58, 19]].map(([y, d]) => make('div', 'fog', `--y:${y}%;--dur:${d}s;animation-delay:${-sceneAge}s`));
+  const pipes = [5, 9.5].map((y) => make('div', 'pipe', `--y:${y}%`));
+  const motes = Array.from({ length: 18 }, (_, i) => make('i', 'mote', `--x:${(i * 37) % 100}%;--y:${(i * 53 + 11) % 100}%;--d:${6 + (i % 5) * 2}s;animation-delay:${-i * .9 - sceneAge}s`));
+  const letters = ORDER.map((key, i) => {
+    const { btn, w } = letterButton(key, hm.hl, 8, false), li = document.createElement('li');
+    li.className = 'standing'; li.dataset.key = key;
+    li.style.cssText = `left:${hm.x0 + (i + .5) * hm.r - w / 2}px;top:${hm.y0 + i * hm.s - hm.hl}px;width:${w}px`;
+    li.append(btn);
+    return li;
+  });
+  target.replaceChildren(fogs[0], ...pipes, cobweb(), svg, fogs[1], ...motes, ...letters);
+}
+/* The page's staircase drawn wide enough to also cover the home view, and the transform that makes it look like the home one. */
+const homeTransform = (key) => { const hm = stairHome(), [ox, oy] = windowOf(key); return `translate(${hm.k * ox - hm.ox}px, ${hm.k * oy - hm.oy}px) scale(${hm.k})`; };
+function drawMorphStair(key) {
+  const W = innerWidth, H = innerHeight, [r, s] = stairGrid(W, H), [ox, oy] = windowOf(key), hm = stairHome();
+  const g = drawStair(stairs, ox, oy, r, s, Math.min(ox - r, hm.ox / hm.k - r), Math.max(ox + W + r, (hm.ox + W) / hm.k + r), 6 * H);
+  g.style.cssText = '--sx:0px;--sy:0px';
+  stairs.style.transition = 'none'; g.style.transition = 'none'; stairs.style.clipPath = 'none';   // visible at once, exactly over the home stairs
+  stairs.classList.add('on'); void stairs.getBoundingClientRect();
+  stairs.style.transition = ''; g.style.transition = '';
+  return g;
+}
+function morphStair(key, toPage, ms) {
+  const g = drawMorphStair(key), page = { fill: tintOf(PROJECTS[key].color), stroke: '#120d0c' }, home = { fill: STAIR_HOME.fill, stroke: STAIR_HOME.stroke };
+  const frames = (a, b) => (toPage ? [a, b] : [b, a]), opts = { duration: ms, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'both' };
+  stairs.animate(frames({ transform: homeTransform(key), filter: STAIR_HOME.glow }, { transform: 'none', filter: 'none' }), opts);
+  g.firstElementChild.animate(frames(home, page), opts);
+}
+const stairsToPage = (key, ms) => { scene.querySelector('.homestairs').style.visibility = 'hidden'; morphStair(key, true, ms); };
+const stairsToHome = (key, ms) => morphStair(key, false, ms);
+function endStairsMorph() {                      // back on the stairs home: the home staircase takes over again
+  stairs.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+  stairs.style.transition = 'none'; stairs.classList.remove('on'); void stairs.getBoundingClientRect();
+  stairs.style.transition = ''; stairs.style.removeProperty('clip-path');
+  const hs = scene.querySelector('.homestairs'); if (hs) hs.style.visibility = '';
+}
+const buildHome = () => (root.dataset.layout === 'stairs' ? buildStairHome() : buildScene());
+/* The basement light: dark until the chain is pulled (the bulb catches like an old one). Then a spotlight leaves the
+   bulb, passes through the pointer and carries on past it, and follows the mouse. The bulb itself never moves. */
+const touch = matchMedia('(hover: none)').matches;
+const light = { mx: innerWidth * .5, my: innerHeight * .45, x: innerWidth * .5, y: innerHeight * .45, raf: 0, on: false, since: 0, from: 0, power: 0, sig: '' };
+const lamp = $('lamp'), chain = $('chain'), shade = $('shade'), shadeCtx = shade.getContext('2d'), hintEl = stage.querySelector('.hint');
+const POWER_ON = [[0, 0], [.08, .6], [.12, .03], [.2, .8], [.26, .1], [.4, .9], [.48, .4], [.6, 1], [1, 1]];
+const bulbPos = () => [innerWidth / 2, Math.max(60, Math.min(140, innerHeight * .14)) + 36];
+function updateHint() {
+  const basement = root.dataset.layout === 'stairs';
+  hintEl.textContent = basement ? (root.dataset.light === 'on' ? 'Aim the light, click a letter, or scroll up' : 'Pull the chain') : 'Click a letter to open a project, or scroll to explore';
+}
+function setLight(on) {
+  light.on = on; light.since = performance.now(); light.from = light.power; light.sig = '';
+  root.dataset.light = on ? 'on' : 'off'; chain.setAttribute('aria-pressed', String(on));
+  scene.inert = root.dataset.layout === 'stairs' && !on;      // nothing in the dark can be pressed
+  updateHint();
+}
+function powerAt(now) {
+  if (reduced()) return light.on ? 1 : 0;
+  const t = (now - light.since) / 1300;
+  if (!light.on) return Math.max(0, light.from * (1 - (now - light.since) / 300));
+  if (t >= 1) return 1 - .22 * Math.max(0, Math.sin(now / 1900 + Math.sin(now / 770) * 2)) ** 24;   // now and then it dips
+  let n = 1; while (POWER_ON[n][0] < t) n++;
+  const [t0, p0] = POWER_ON[n - 1], [t1, p1] = POWER_ON[n];
+  return p0 + ((p1 - p0) * (t - t0)) / (t1 - t0);
+}
+function paintShade(p, bx, by) {
+  const s = .5, w = Math.round(innerWidth * s), h = Math.round(innerHeight * s), ctx = shadeCtx, W = innerWidth, H = innerHeight;   // half resolution: the light is soft anyway
+  if (shade.width !== w || shade.height !== h) { shade.width = w; shade.height = h; }
+  ctx.setTransform(s, 0, 0, s, 0, 0); ctx.globalCompositeOperation = 'source-over';
+  ctx.clearRect(0, 0, W, H); ctx.fillStyle = 'rgba(2,3,5,.985)'; ctx.fillRect(0, 0, W, H);
+  if (p < .01) return;
+  const dx = light.x - bx, dy = light.y - by, d = Math.max(90, Math.hypot(dx, dy)), aim = Math.atan2(dy, dx), far = Math.max(W, H);
+  const L = Math.min(d * 1.9 + 140, 2.2 * far), half = ((touch ? 20 : 12) * Math.PI) / 180, pool = Math.max(95, Math.min(230, d * Math.tan(half) * 1.5));
+  const cast = (rgb, k) => {                                  // the same light shapes, cut out of the dark (black) and then tinted (amber)
+    const disc = (cx, cy, r, a) => {
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+      g.addColorStop(0, `rgba(${rgb},${a * k})`); g.addColorStop(.6, `rgba(${rgb},${a * k * .8})`); g.addColorStop(1, `rgba(${rgb},0)`);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill();
+    };
+    disc(bx, by, far * .28, .38);                              // the room around the bulb
+    for (let i = 0; i < 7; i++) {                              // the beam: layered wedges, the widest and faintest outermost, strong past the pointer
+      const ang = half * (.35 + i * .17), g = ctx.createRadialGradient(bx, by, 0, bx, by, L);
+      g.addColorStop(0, `rgba(${rgb},${.3 * k})`); g.addColorStop(.62, `rgba(${rgb},${.28 * k})`); g.addColorStop(1, `rgba(${rgb},0)`);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(bx, by);
+      ctx.lineTo(bx + Math.cos(aim - ang) * L, by + Math.sin(aim - ang) * L); ctx.lineTo(bx + Math.cos(aim + ang) * L, by + Math.sin(aim + ang) * L); ctx.fill();
+    }
+    disc(light.x, light.y, pool, .9);                          // where the spotlight lands
+  };
+  ctx.globalCompositeOperation = 'destination-out'; cast('0,0,0', p);
+  ctx.globalCompositeOperation = 'source-over'; cast('255,170,80', p * .16);
+}
+function lightLoop(now) {
+  light.raf = 0;
+  if (root.dataset.layout !== 'stairs' || stage.dataset.mode !== 'home') return;   // only while the stairs home is showing
+  const [bx, by] = bulbPos(), ease = reduced() ? 1 : .14;
+  light.x += (light.mx - light.x) * ease; light.y += (light.my - light.y) * ease;
+  light.power = powerAt(now); lamp.style.setProperty('--power', light.power.toFixed(3));
+  const sig = [Math.round(light.x), Math.round(light.y), Math.round(light.power * 100), innerWidth, innerHeight].join();
+  if (sig !== light.sig) { light.sig = sig; paintShade(light.power, bx, by); }
+  light.raf = requestAnimationFrame(lightLoop);
+}
+const ensureLight = () => { if (!light.raf) light.raf = requestAnimationFrame(lightLoop); };
+['pointermove', 'pointerdown'].forEach((t) => addEventListener(t, (e) => { light.mx = e.clientX; light.my = e.clientY; }));
+chain.addEventListener('click', () => {
+  chain.classList.add('pulled'); setTimeout(() => chain.classList.remove('pulled'), 450);
+  setLight(!light.on);
+});
+
+/* The three home screens are stacked: the sky on top, the neon sign in the middle, the basement underneath. */
+const HOMES = ['puppet', 'neon', 'stairs'];
+const HOME_NAMES = { puppet: 'Sky', neon: 'Neon sign', stairs: 'Basement' };
+const BACKDROP = { puppet: 'linear-gradient(#58b2ec, #dff1ff)', neon: '#120d0c', stairs: '#0d0907' };   // what slides in underneath while you travel
+const hops = $('hops'), ARROW = { up: 'M5 15l7-7 7 7', down: 'M5 9l7 7 7-7' };
+function renderHops(mode) {                      // an arrow for each neighbour: the sky only has down, the basement only up, the neon sign both
+  const i = HOMES.indexOf(mode);
+  hops.replaceChildren(...[['up', i - 1], ['down', i + 1]].filter(([, to]) => HOMES[to]).map(([dir, to]) => {
+    const btn = document.createElement('button'), icon = ns('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }), name = document.createElement('span');
+    btn.className = `hop ${dir}`; btn.type = 'button'; btn.setAttribute('aria-label', `Go ${dir} to the ${HOME_NAMES[HOMES[to]]}`);
+    icon.append(ns('path', { d: ARROW[dir] })); name.textContent = HOME_NAMES[HOMES[to]];
+    btn.append(icon, name);
+    btn.addEventListener('click', () => goHome(HOMES[to]));
+    return btn;
+  }));
+}
+function setLayout(mode, age = null) {           // age: seconds since a travel began, so the new screen's start-up carries on mid-way instead of restarting
+  logo.classList.add('snap');                    // the sign's letters must not fade while the screen changes under them
+  letters.forEach((l) => l.classList.remove('hot'));
+  root.dataset.layout = mode;
+  scene.className = mode === 'stairs' ? 'scene stairhome' : 'scene';
+  if (age === null) scene.style.removeProperty('--lag'); else scene.style.setProperty('--lag', `${SKY_LAG - age}s`);
+  sceneAge = age ?? 0;
+  if (mode === 'neon') { scene.replaceChildren(); applyBox(homeBox()); } else buildHome();
+  sceneAge = 0;
+  setLight(root.dataset.light === 'on');
+  renderHops(mode);
+  if (mode === 'stairs') ensureLight();
+  void logo.getBoundingClientRect(); logo.classList.remove('snap');
+  if (mode === 'neon' && age !== null) neonIntro({ wall: stage.querySelector('.wall'), rim: logo.querySelector('.rim'), tubes: letters }, age * 1000);
+}
+const preview = $('preview');
+const SKY_LAG = .8;                              // seconds before the sky's cutouts start to fall, counted from the start of the slide
+const IGNITE = [0, .06, .1, .18, .24, .32, .38, .54, 1].map((offset, i) => ({ offset, opacity: [0, .9, .08, 1, .2, .85, .12, 1, 1][i] }));   // the neon tubes catching
+function neonIntro({ wall, rim, tubes }, elapsed = 0) {   // the sign's start-up: the wall, then the outline, then each tube catching in turn; elapsed lets the real sign carry on mid-way
+  wall.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1200, delay: 300 - elapsed, fill: 'backwards' });
+  rim?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, delay: 550 - elapsed, fill: 'backwards' });
+  tubes.forEach((el, i) => el.animate(IGNITE, { duration: 900, delay: 1000 + i * 170 - elapsed, fill: 'backwards' }));
+}
+function buildPreview(mode) {                    // the screen you travel to, with its start-up already running inside the slide
+  preview.className = mode === 'neon' ? 'preview neonview' : mode === 'stairs' ? 'preview scene stairhome' : 'preview scene';
+  if (mode === 'neon') {
+    const W = innerWidth, H = innerHeight, b = homeBox(), svg = logo.cloneNode(true), wall = stage.querySelector('.wall').cloneNode();
+    svg.querySelector('.hits')?.remove();
+    const rim = svg.querySelector('.rim'), tubes = [...svg.querySelectorAll('.letter')];
+    svg.removeAttribute('id'); svg.querySelectorAll('[class]').forEach((n) => n.removeAttribute('class'));
+    svg.setAttribute('viewBox', `${b.cx - b.w / 2} ${b.cy - (b.w * H) / (2 * W)} ${b.w} ${(b.w * H) / W}`);
+    preview.replaceChildren(wall, svg);
+    neonIntro({ wall, rim, tubes });
+  } else {
+    if (mode === 'puppet') preview.style.setProperty('--lag', `${SKY_LAG}s`);
+    (mode === 'puppet' ? buildScene : buildStairHome)(preview);
+    if (mode === 'stairs') {                     // the basement closes in dark, ending exactly as the real screen's darkness takes over
+      const dark = document.createElement('div');
+      dark.className = 'preview-dark'; preview.append(dark);
+      dark.animate([{ opacity: .55 }, { opacity: 1 }], { duration: TRAVEL - 300, delay: 300, easing: 'ease-out', fill: 'both' });
+    }
+  }
+}
+function slotOf(key) {                           // where the letter will rest on a page that is not on screen yet: measured on an invisible copy, so nothing on screen is touched
+  if (key === current) return $('slot').getBoundingClientRect();
+  const probe = project.cloneNode(true);
+  ['id', 'inert'].forEach((a) => probe.removeAttribute(a));
+  probe.classList.remove('is-open'); probe.setAttribute('aria-hidden', 'true'); probe.style.cssText = 'visibility:hidden;pointer-events:none';
+  fillContent(probe, key);
+  document.body.append(probe);
+  const r = probe.querySelector('.slot').getBoundingClientRect();
+  probe.remove();
+  return r;
+}
+function previewLetter(key) {                    // the next page's letter rides in with the incoming colour, so it never just appears
+  const b = boxFor(key, slotOf(key)), h = (b.w * innerHeight) / innerWidth, svg = ns('svg', { class: 'preview-letter', viewBox: `${b.cx - b.w / 2} ${b.cy - h / 2} ${b.w} ${h}` });
+  svg.append(ns('path', { d: art(key).getAttribute('d'), style: `fill:color-mix(in srgb, #120d0c 14%, ${PROJECTS[key].color});stroke:#120d0c;stroke-width:5.2;paint-order:stroke;stroke-linejoin:round` }));
+  return svg;
+}
+async function goHome(mode) {                    // travel between home screens: the current one steps away while the next one arrives and plays its intro
+  if (busy || current || mode === root.dataset.layout || !HOMES.includes(mode)) return;
+  busy = true;
+  const from = root.dataset.layout, dir = HOMES.indexOf(mode) > HOMES.indexOf(from) ? 1 : -1, H = innerHeight, t0 = performance.now();   // 1 = down the building
+  logo.classList.add('lit');
+  if (!reduced()) {
+    buildPreview(mode);
+    stage.style.background = BACKDROP[from];                                    // the leaving screen is opaque, so the next one only shows where it has moved away
+    sheet.style.background = BACKDROP[mode]; sheet.style.visibility = 'visible';
+    await Promise.all([stepTo(stage, [0, 0], [0, -dir * H], TRAVEL, 0), stepTo(sheet, [0, dir * H * .35], [0, 0], TRAVEL, 0)]);   // a clean glide; the start-up animation rides along inside it
+  }
+  [stage, sheet].forEach((el) => el.getAnimations({ subtree: true }).forEach((a) => a.cancel()));
+  const age = reduced() ? null : (performance.now() - t0) / 1000;
+  stage.style.background = ''; sheet.style.visibility = 'hidden'; preview.className = 'preview'; preview.replaceChildren();
+  setLayout(mode, age);                                                         // the real screen carries on from where the preview's start-up had got to
+  if (!reduced()) [hops, lamp, chain].forEach((el) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700 }));
+  try { localStorage.setItem('kldr2-layout', mode); } catch (e) { /* ignore */ }
+  settle();
+}
+
+/* Scrolling: a strong wheel turn, swipe or arrow key moves between letter pages and between home screens. */
+const atEdge = (dir) => project.scrollHeight <= project.clientHeight + 2 || (dir > 0 ? project.scrollTop + project.clientHeight >= project.scrollHeight - 2 : project.scrollTop <= 2);
+function navigate(dir) {                         // 1 = down / next, -1 = up / previous
+  if (busy) return;
+  if (current) {
+    const i = ORDER.indexOf(current) + dir;
+    if (i < 0) location.hash = ''; else if (i < ORDER.length) location.hash = ORDER[i];   // up from the first letter goes back home
+  } else if (HOMES[HOMES.indexOf(root.dataset.layout) + dir]) goHome(HOMES[HOMES.indexOf(root.dataset.layout) + dir]);
+}
+const scrollHint = $('scrollhint');
+function renderScrollHint(key) {                 // the rail of five, with an arrow each way (up from the first letter goes home)
+  const i = ORDER.indexOf(key), label = (to) => Object.assign(document.createElement('span'), { className: 'sc-label', textContent: to < 0 ? 'Home' : to < ORDER.length ? PROJECTS[ORDER[to]].letter : '' });
+  const button = (dir, to) => {
+    const b = document.createElement('button'), icon = ns('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' });
+    b.className = `sc-btn ${dir}`; b.type = 'button'; b.disabled = to >= ORDER.length;
+    b.setAttribute('aria-label', to < 0 ? 'Back to the home screen' : `Go to letter ${PROJECTS[ORDER[to]]?.letter ?? ''}`);
+    icon.append(ns('path', { d: ARROW[dir] })); b.append(icon);
+    b.addEventListener('click', () => { if (to < 0) location.hash = ''; else if (to < ORDER.length) location.hash = ORDER[to]; });
+    return b;
+  };
+  const rail = document.createElement('div'); rail.className = 'rail';
+  rail.append(...ORDER.map((k) => Object.assign(document.createElement('i'), { className: k === key ? 'on' : '' })));
+  scrollHint.replaceChildren(label(i - 1), button('up', i - 1), rail, button('down', i + 1), label(i + 1));
+}
+const PULL = 70, GAP = 500;                      // px of scroll that moves you on (one mouse-wheel notch is about 100), and the pause that ends a scroll
+const stamp = (e) => (e.timeStamp < 1e9 ? e.timeStamp : performance.now());   // when the input really happened, not when a busy page got round to it
+const wheelState = { sum: 0, at: 0, quietUntil: 0, edgeAt: 0 };
+const canGo = (dir) => current ? ORDER.indexOf(current) + dir < ORDER.length : Boolean(HOMES[HOMES.indexOf(root.dataset.layout) + dir]);
+const aheadColour = (dir) => {                   // what waits behind the edge: the next page's colour, or the home screen's backdrop
+  if (!current) return BACKDROP[HOMES[HOMES.indexOf(root.dataset.layout) + dir]];
+  const i = ORDER.indexOf(current) + dir;
+  return i < 0 ? BACKDROP[root.dataset.layout] : PROJECTS[ORDER[i]].color;
+};
+let leanDir = 0, leanTimer = 0;
+function lean(p, dir) {                          // the screen leans a little with the scroll and shows what is next in the gap, then eases back
+  clearTimeout(leanTimer);
+  if (p > 0) { if (leanDir !== dir) document.body.style.background = aheadColour(dir); leanDir = dir; }
+  else { leanDir = 0; leanTimer = setTimeout(() => { document.body.style.background = ''; }, 600); }
+  [stage, project].forEach((el) => { el.classList.toggle('leaning', p > 0); el.style.transform = p > 0 ? `translateY(${-dir * 22 * (1 - (1 - p) ** 2)}px)` : ''; });
+}
+let pullTimer = 0;
+function pull(sum, hold = false) {               // everything that shows a scroll building up: the ring, the swelling arrow, the leaning screen
+  const dir = Math.sign(sum), p = Math.min(1, Math.abs(sum) / PULL);
+  scrollHint.querySelector('.up')?.style.setProperty('--p', dir < 0 ? p : 0);
+  scrollHint.querySelector('.down')?.style.setProperty('--p', dir > 0 ? p : 0);
+  hops.style.setProperty('--pu', dir < 0 ? p : 0); hops.style.setProperty('--pd', dir > 0 ? p : 0);
+  scrollHint.classList.toggle('pulling', p > 0);
+  if (!reduced()) lean(p, dir);
+  clearTimeout(pullTimer);
+  if (sum && !hold) pullTimer = setTimeout(() => { wheelState.sum = 0; pull(0); }, GAP);   // a pause lets it ease back, and the count starts over
+}
+addEventListener('wheel', (e) => {
+  if (e.ctrlKey) return;                         // pinch-zoom, not a scroll
+  const now = stamp(e), dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1), dir = Math.sign(dy);
+  if (!dir) return;
+  if (busy || performance.now() < landedAt + 250 || now < wheelState.quietUntil) { wheelState.quietUntil = now + 140; wheelState.sum = 0; return; }   // the tail of the last scroll: wait until the wheel goes quiet
+  if (now - wheelState.at > GAP) { wheelState.sum = 0; wheelState.edgeAt = 0; }
+  wheelState.at = now;
+  if (dir !== Math.sign(wheelState.sum)) wheelState.sum = 0;                                                     // turning back starts over
+  if (current && !atEdge(dir)) { wheelState.sum = 0; wheelState.edgeAt = 0; if (leanDir) pull(0); return; }      // the page itself is still scrolling
+  if (current && project.scrollHeight > project.clientHeight + 2) { wheelState.edgeAt ||= now; if (now - wheelState.edgeAt < 140) return; }   // arriving at the end of a long page by momentum doesn't count
+  if (!canGo(dir)) return;
+  wheelState.sum += dy; pull(wheelState.sum);                                                                    // slow scrolling adds up too, as long as it keeps going
+  if (Math.abs(wheelState.sum) < PULL) return;
+  wheelState.sum = 0; wheelState.quietUntil = now + 500; pull(0); navigate(dir);
+}, { passive: true });
+let finger = null;
+addEventListener('touchstart', (e) => {
+  finger = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: stamp(e), up: !current || atEdge(-1), down: !current || atEdge(1) } : null;
+}, { passive: true });
+addEventListener('touchmove', (e) => {          // the screen follows a pull from the edge, so you can feel how far to go
+  if (!finger || busy) return;
+  const dy = finger.y - e.touches[0].clientY, dx = finger.x - e.touches[0].clientX, dir = Math.sign(dy);
+  if (!dir || Math.abs(dy) < Math.abs(dx) || !(dir > 0 ? finger.down : finger.up) || !canGo(dir)) { if (leanDir) pull(0); return; }
+  pull(dir * Math.min(1, Math.abs(dy) / 64) * PULL, true);
+}, { passive: true });
+addEventListener('touchend', (e) => {
+  if (!finger) return;
+  const t = finger, c = e.changedTouches[0]; finger = null;
+  const dy = t.y - c.clientY, dx = t.x - c.clientX, dir = Math.sign(dy), far = Math.abs(dy), dt = Math.max(1, stamp(e) - t.t);
+  pull(0);
+  if (dir && far > 1.5 * Math.abs(dx) && (dir > 0 ? t.down : t.up) && canGo(dir) && (far >= 56 || (far >= 24 && far / dt > .3))) navigate(dir);   // a long pull, or a quick flick
+}, { passive: true });
+addEventListener('touchcancel', () => { finger = null; pull(0); }, { passive: true });
+addEventListener('keydown', (e) => {
+  const dir = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key];
+  if (dir && !e.altKey && !e.ctrlKey && !e.metaKey && (!current || atEdge(dir))) { e.preventDefault(); navigate(dir); }
+});
+
+/* ==========================================================================
+   D. Router: the URL hash is the source of truth (#l = LoopBooth, none = sign)
+   ========================================================================== */
+let current = null, busy = false, pending = false, fallMode = false, landedAt = 0;
+
+async function open(key) {
+  busy = true; hoverTag(null);
+  stage.dataset.mode = 'zoom'; logo.classList.add('lit', 'zooming');
+  paint(key); content.classList.remove('on'); layoutStairs(key);
+  const [fx, fy] = floodOrigin(key);                  // the flood grows out of the clicked letter
+  stage.style.setProperty('--fx', `${fx * 100}%`); stage.style.setProperty('--fy', `${fy * 100}%`);
+  if (root.dataset.layout !== 'neon') { scene.querySelector(`[data-key="${key}"]`).classList.add('picked'); if (root.dataset.layout === 'stairs') scene.classList.add('away'); }
+  fallMode = root.dataset.layout === 'puppet';                 // the letter falls into its page from above, with a bounce
+  if (fallMode) dropCutout(key);
+  if (root.dataset.layout === 'stairs') stairsToPage(key, 1900);   // on the stairs home the others are pulled up out of frame
+  flood.classList.add('on'); stairs.classList.add('on');
+  let revealed = false;
+  await tween(0, 1, 1900, (e) => {
+    applyBox(camera(key, e));
+    if (!revealed && e > .7) { revealed = true; setOpen(true); content.classList.add('on'); }
+  }, fallMode ? (x) => x : ease);
+  current = key; scene.style.visibility = 'hidden'; settle();
+}
+
+async function close() {
+  busy = true; const key = current; setOpen(false); scene.style.visibility = ''; fallMode = false;
+  flood.classList.remove('on'); scene.classList.remove('away');
+  if (root.dataset.layout === 'stairs') stairsToHome(key, 1500); else stairs.classList.remove('on');
+  await tween(1, 0, 1500, (e) => {
+    applyBox(camera(key, e));
+    if (e < .6) logo.classList.remove('zooming');
+  });
+  stage.dataset.mode = 'home'; document.title = 'kldr2'; current = null;
+  scene.querySelectorAll('.picked').forEach((el) => {          // the letter you came from falls back in with its yarn; the others never left
+    el.classList.remove('picked');
+    el.querySelectorAll('.cutout, .strings').forEach((n) => { n.getAnimations().forEach((a) => a.cancel()); n.style.visibility = ''; });
+    if (root.dataset.layout === 'puppet' && !reduced()) el.animate(FALL_FRAMES, { duration: 1150, easing: 'linear' });   // the whole puppet, yarn and all, falls back in
+  });
+  letters.forEach((l) => l.classList.remove('is-active'));
+  Object.keys(puppetCache).forEach((k) => delete puppetCache[k]);
+  if (root.dataset.layout === 'stairs') { endStairsMorph(); ensureLight(); }
+  settle();
+}
+
+async function swap(key) {                        // letter to letter: the camera walks along the staircase
+  busy = true;
+  const dir = ORDER.indexOf(key) > ORDER.indexOf(current) ? 1 : -1;     // forward = down to the right (page leaves top left), back = up to the left
+  const W = innerWidth, H = innerHeight, [r, s] = stairGrid(W, H), away = [-dir * W, -dir * H], arrive = [dir * W * .3, dir * H * .3];
+  const [ox0, oy0] = windowOf(current); let [ox1, oy1] = windowOf(key);
+  const m = Math.round((ox1 - ox0 - dir * 1.5 * W) / r);              // the staircase repeats every step, so every pair of pages travels the same distance
+  ox1 -= m * r; oy1 -= m * s;
+  if (!reduced()) {
+    const lo = Math.min(ox0, ox1) - r, hi = Math.max(ox0, ox1) + W + r, floor = Math.max(0, oy1 - oy0) + H + 400;
+    const world = [-(ox1 - ox0), -(oy1 - oy0)];                          // the stair stands still in the world, so it travels further than the pages do
+    /* The one staircase is drawn inside both pages, each copy under its own page's letter: the old page keeps its letter on
+       its stairs, and the next page arrives with its letter on its stairs. Nothing ever passes in front of a letter. */
+    const lane = ns('svg', { class: 'lane', 'aria-hidden': 'true' });
+    const next = drawStair(lane, ox0, oy0, r, s, lo, hi, floor), prev = drawStair(stairs, ox0, oy0, r, s, lo, hi, floor);
+    stairs.style.overflow = 'hidden';                                    // the old page's copy stays inside the old page, or it would paint over the letter arriving beside it
+    sheet.style.background = PROJECTS[key].color; sheet.style.visibility = 'visible';
+    preview.className = 'preview'; preview.replaceChildren(lane, previewLetter(key));
+    const tint = (c) => `color-mix(in srgb, #120d0c 15%, ${c})`;
+    const blend = [{ fill: tint(PROJECTS[current].color) }, { fill: tint(PROJECTS[key].color) }], timing = { duration: TRAVEL, easing: 'ease-in-out', fill: 'both' };
+    [stage, project, sheet].forEach((el) => { el.style.willChange = 'translate'; });
+    await Promise.all([stepTo(stage, [0, 0], away), stepTo(project, [0, 0], away), stepTo(sheet, arrive, [0, 0]),
+                       prev.animate(relativeFrames([[0, 0], world], [[0, 0], away]), { duration: TRAVEL, fill: 'both' }).finished,
+                       next.animate(relativeFrames([[0, 0], world], [arrive, [0, 0]]), { duration: TRAVEL, fill: 'both' }).finished,
+                       prev.firstElementChild.animate(blend, timing).finished, next.firstElementChild.animate(blend, timing).finished]);
+  }
+  [stage, project, sheet].forEach((el) => { el.style.willChange = ''; el.getAnimations({ subtree: true }).forEach((a) => a.cancel()); });   // so the slot is measured untranslated
+  stairs.style.overflow = '';
+  flood.style.transition = 'none';                                       // already the new colour: no wash
+  logo.classList.add('snap');                                            // the new letter appears in its page style at once
+  paint(key); layoutStairs(key); applyBox(camera(key, 1)); current = key;
+  void flood.offsetWidth; logo.classList.remove('snap'); flood.style.transition = ''; stairs.style.visibility = '';
+  sheet.style.visibility = 'hidden';
+  preview.replaceChildren();
+  settle();
+}
+
+const settle = () => { busy = false; landedAt = performance.now(); if (pending) { pending = false; route(); } };   // landedAt: scroll that is still rolling when a move ends doesn't start the next one
+function route() {
+  if (busy) { pending = true; return; }
+  const key = location.hash.slice(1);
+  if (key in PROJECTS) { if (!current) open(key); else if (key !== current) swap(key); }
+  else if (current) close();
+}
+
+/* ==========================================================================
+   E. Wiring
+   ========================================================================== */
+/* Each letter gets an invisible area to aim at: its whole outline, holes and bays filled in, thickened by a fixed number of
+   screen pixels, so thin strokes and the gaps between letters are easy to hit. They sit above the tubes and do the pointing. */
+function hullOf(el, n = 240) {                  // the letter's outline with every hole and bay filled in (its convex hull), found by walking the path
+  if (!el.getTotalLength) return el.getAttribute('d');
+  const len = el.getTotalLength(), pts = Array.from({ length: n }, (_, i) => { const q = el.getPointAtLength((len * i) / n); return [q.x, q.y]; });
+  pts.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const half = (list) => { const out = []; list.forEach((q) => { while (out.length >= 2 && cross(out[out.length - 2], out[out.length - 1], q) <= 0) out.pop(); out.push(q); }); out.pop(); return out; };
+  const hull = [...half(pts), ...half([...pts].reverse())];
+  return `M${hull.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}Z`;
+}
+const hitLayer = ns('g', { class: 'hits' });
+logo.append(hitLayer);
+letters.forEach((el) => {
+  const key = el.dataset.letter, p = PROJECTS[key];
+  el.setAttribute('aria-label', `Open ${p.title === 'Coming soon' ? 'letter ' + p.letter : p.title}`);
+  const glow = (c) => stage.style.setProperty('--glow', c);
+  const aim = (on) => { el.classList.toggle('hot', on); glow(on ? p.color : 'transparent'); hoverTag(on ? key : null); };
+  const hit = ns('path', { d: hullOf(el), class: 'hit', 'data-letter': key, fill: 'transparent', stroke: 'transparent' });
+  hit.addEventListener('pointerenter', () => aim(true));
+  hit.addEventListener('pointerleave', () => aim(false));
+  hit.addEventListener('click', () => el.dispatchEvent(new Event('click')));
+  hitLayer.append(hit);
+  el.addEventListener('focus', () => { glow(p.color); hoverTag(key); });
+  el.addEventListener('blur', () => { glow('transparent'); hoverTag(null); });
+  el.addEventListener('click', () => { aim(false); location.hash = key; });
+  el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.dispatchEvent(new Event('click')); } });
+});
+$('back').addEventListener('click', () => { location.hash = ''; });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && current) location.hash = ''; });
+addEventListener('hashchange', route);
+addEventListener('resize', () => {
+  if (busy) return;
+  applyBox(current ? camera(current, 1) : homeBox());
+  if (!current && root.dataset.layout !== 'neon') buildHome();
+  if (current) layoutStairs(current);
+});
+
+(function init() {
+  applyBox(homeBox());
+  let layout = null; try { layout = localStorage.getItem('kldr2-layout'); } catch (e) { /* storage unavailable */ }
+  setLayout(HOMES.includes(layout) ? layout : 'puppet');
+  const key = location.hash.slice(1);
+  if (key in PROJECTS) {                    // deep link: land directly inside the letter
+    logo.classList.add('lit', 'zooming'); stage.dataset.mode = 'zoom'; scene.style.visibility = 'hidden';
+    [flood, stairs].forEach((el) => { el.style.transition = 'none'; el.classList.add('on'); });
+    paint(key); layoutStairs(key); applyBox(camera(key, 1)); current = key; setOpen(true);
+    requestAnimationFrame(() => [flood, stairs].forEach((el) => { el.style.transition = ''; }));
+  } else setTimeout(() => logo.classList.add('lit'), 3400);   // after the ignition sequence
+})();
+</script>
+</body>
+</html>
+
+</body></html>
