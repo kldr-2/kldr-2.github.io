@@ -517,17 +517,15 @@ const PROJECTS = {
 const $ = (id) => document.getElementById(id);
 const stage = $('stage'), logo = $('logo'), project = $('project'), content = $('content');
 const letters = [...logo.querySelectorAll('.letter')];
-/* Motion follows the system's reduced-motion setting by default; the button overrides it. */
+/* Start with animations on; the button toggles motion for the current visit. */
 const root = document.documentElement, motionBtn = $('motion');
-let saved = null; try { saved = localStorage.getItem('kldr2-motion'); } catch (e) { /* storage unavailable */ }
 const setMotion = (mode) => {
   root.dataset.motion = mode; motionBtn.setAttribute('aria-pressed', String(mode === 'full'));
   motionBtn.textContent = mode === 'full' ? 'Animations on' : 'Animations off';
 };
-setMotion(saved || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduce' : 'full'));
+setMotion('full');
 motionBtn.addEventListener('click', () => {
   const next = root.dataset.motion === 'full' ? 'reduce' : 'full'; setMotion(next);
-  try { localStorage.setItem('kldr2-motion', next); } catch (e) { /* ignore */ }
 });
 const reduced = () => root.dataset.motion === 'reduce';
 
@@ -1246,8 +1244,7 @@ addEventListener('resize', () => {
 
 (function init() {
   applyBox(homeBox());
-  let layout = null; try { layout = localStorage.getItem('kldr2-layout'); } catch (e) { /* storage unavailable */ }
-  setLayout(HOMES.includes(layout) ? layout : 'puppet');
+  setLayout('neon');
   const key = location.hash.slice(1);
   if (key in PROJECTS) {                    // deep link: land directly inside the letter
     logo.classList.add('lit', 'zooming'); stage.dataset.mode = 'zoom'; scene.style.visibility = 'hidden';
