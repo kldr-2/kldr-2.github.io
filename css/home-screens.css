@@ -1,0 +1,178 @@
+/* ==========================================================================
+   Puppet show home (default). The neon sign stays available as the other layout.
+   ========================================================================== */
+.scene { display: none; position: absolute; inset: 0; overflow: hidden; background: linear-gradient(#58b2ec, #9fd7f8 55%, #dff1ff); }
+.scene::after { content: ""; position: absolute; inset: 0; z-index: 7; pointer-events: none; background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgb(20 50 90 / .3)); }   /* stage-light vignette */
+:where(:root:not([data-layout="neon"])) .scene { display: block; }
+:where(:root:not([data-layout="neon"])) .wall, :where(:root:not([data-layout="neon"])) .stage::before { display: none; }
+:where(:root:not([data-layout="neon"])) .stage { box-shadow: none; }
+:where(:root:not([data-layout="neon"])) .logo { pointer-events: none; }
+:where(:root:not([data-layout="neon"])) .letter { animation: none; filter: none; paint-order: stroke; }
+:where(:root[data-layout="puppet"]) .letter { stroke: #c8a06a; stroke-width: 22; }      /* starts as the cardboard rim ... */
+:where(:root[data-layout="stairs"]) .letter { stroke: #05070d; stroke-width: 3.4; }     /* ... or the dark outline, and shrinks into the page's ink outline */
+:where(:root:not([data-layout="neon"])) .letter:not(.is-active), :where(:root:not([data-layout="neon"])) .rim { opacity: 0; pointer-events: none; }
+[data-layout="puppet"] .brand { color: #1c2a3a; }
+[data-layout="puppet"] .hint { color: #fff; opacity: .85; text-shadow: 0 1px 4px rgb(0 20 50 / .5); }
+
+
+/* paper-cut sky: sun, clouds and waves */
+.sun { position: absolute; top: 5vh; right: 6vw; width: clamp(90px, 14vw, 190px); animation: spin 120s linear infinite; filter: drop-shadow(3px 7px 0 rgb(190 100 0 / .25)); }
+.cloud { position: absolute; left: var(--x); width: var(--w); animation: drift var(--dur) ease-in-out infinite alternate; filter: drop-shadow(0 9px 5px rgb(30 70 120 / .22)); }
+.cloud svg { display: block; width: 100%; overflow: visible; }
+.stick { position: absolute; left: 50%; top: 70%; z-index: -1; width: 7px; height: 100vh; margin-left: -3px; border-radius: 3px; background: linear-gradient(90deg, #8f5f2e, #d1a468 45%, #9a6a37); }
+.wave { overflow: visible; position: absolute; left: 0; bottom: -30px; max-width: none; animation: roll var(--roll) linear infinite, bob var(--dur) ease-in-out infinite alternate; filter: drop-shadow(0 -4px 5px rgb(0 30 70 / .3)); }
+.wave .board { stroke-width: 14; }
+
+/* each cutout hangs from one length of twisted yarn that comes from above the screen */
+.puppet { position: absolute; top: 0; list-style: none; transform-origin: var(--hook) 0; transition: translate 1.1s var(--ease-out), opacity .8s;
+  animation: sway var(--dur) ease-in-out var(--ph) infinite, fall 1.2s linear calc(var(--lag, .15s) + var(--i, 0) * .13s) backwards; }
+.strings {
+  position: relative; display: block; width: 5px; height: calc(var(--drop) + var(--lift) + 140px); margin: -140px 0 calc(var(--lift) * -1) calc(var(--hook) - 2.5px);   /* reaches above the screen, so it never shows a loose end */
+  border-radius: 3px; background: repeating-linear-gradient(58deg, #b72e5b 0 3px, #f58fb0 3px 5px);
+  box-shadow: inset 1px 0 rgb(0 0 0 / .3), inset -1px 0 rgb(255 255 255 / .3); filter: url(#fuzz);
+}
+.cutout { display: block; width: 100%; padding: 0; filter: drop-shadow(5px 9px 5px rgb(30 25 20 / .35)); transition: scale .35s var(--ease-out); }
+.cutout:hover, .cutout:focus-visible { scale: 1.05; }
+.cutout svg { display: block; width: 100%; height: auto; overflow: visible; }
+.board { fill: url(#corrugation); stroke: #a8743b; stroke-width: 22; stroke-linejoin: round; filter: url(#rough); }      /* cut cardboard */
+.paper { fill: #fbf7ee; stroke: #fbf7ee; stroke-width: 10; stroke-linejoin: round; filter: url(#rough); }              /* the paper edge around the paint */
+.paint { stroke: rgb(0 0 0 / .25); stroke-width: 1.2; }                                                               /* the painted letter */
+.grain { fill: #000; filter: url(#grain); opacity: .55; mix-blend-mode: multiply; pointer-events: none; }             /* speckled board showing through */
+.scene.away :is(.puppet, .standing) { translate: 0 -130vh; opacity: 0; }                                  /* the others are pulled up out of frame */
+.scene.away .standing.picked { translate: 0 0; opacity: 1; visibility: hidden; }
+.scene.away .puppet.picked { translate: 0 0; opacity: 1; }                       /* its yarn stays; the cutout itself falls away */
+/* the penguin: three nested layers, so it can glide across, rise and fall, and turn over, each at its own pace */
+.penguin { position: absolute; pointer-events: none; animation: pg-x 11s linear infinite backwards; }
+.penguin-lift { width: 100%; height: 100%; animation: pg-y 11s infinite backwards; }
+.penguin-turn { width: 100%; height: 100%; animation: pg-r 11s linear infinite backwards; filter: drop-shadow(4px 8px 4px rgb(20 40 70 / .35)); }
+.penguin svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@keyframes pg-x { 0% { translate: 0 0; z-index: var(--z0); } 7.4% { z-index: var(--z0); } 7.6% { z-index: var(--z1); }
+  15% { translate: var(--jx) 0; z-index: var(--z1); animation-timing-function: steps(1, end); } 15.5%, 100% { translate: 0 0; z-index: var(--z0); } }   /* crosses into the other gap at the top of the arc */
+@keyframes pg-y { 0% { translate: 0 0; scale: var(--s0); animation-timing-function: cubic-bezier(.2, .7, .45, 1); } 7.5% { translate: 0 var(--jy); animation-timing-function: cubic-bezier(.55, 0, .8, .3); }
+  15% { translate: 0 var(--jend); scale: var(--s1); animation-timing-function: steps(1, end); } 15.5%, 100% { translate: 0 0; scale: var(--s0); } }
+@keyframes pg-r { 0% { rotate: 18deg; } 15% { rotate: 168deg; animation-timing-function: steps(1, end); } 15.5%, 100% { rotate: 18deg; } }
+.splash { position: absolute; width: var(--sw); height: calc(var(--sw) * .8); margin-left: calc(var(--sw) * -.5); pointer-events: none; transform-origin: 50% 100%; translate: 0 var(--hide); animation: 11s linear infinite backwards; }
+.splash svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(3px 6px 3px rgb(20 40 70 / .3)); }
+.splash.out { animation-name: splash-out; }
+.splash.in { animation-name: splash-in; }
+@keyframes splash-out { 0% { translate: 0 var(--hide); rotate: -7deg; animation-timing-function: cubic-bezier(.2, .9, .3, 1.3); } 1.3% { translate: 0 -6px; rotate: 4deg; } 2.6% { translate: 0 0; rotate: -2deg; } 4.2% { translate: 0 0; rotate: 1deg; animation-timing-function: cubic-bezier(.6, 0, .9, .5); } 6%, 100% { translate: 0 var(--hide); rotate: -7deg; } }
+@keyframes splash-in { 0%, 14.4% { translate: 0 var(--hide); rotate: 7deg; animation-timing-function: cubic-bezier(.2, .9, .3, 1.3); } 15.7% { translate: 0 -6px; rotate: -4deg; } 17% { translate: 0 0; rotate: 2deg; } 18.6% { translate: 0 0; rotate: -1deg; animation-timing-function: cubic-bezier(.6, 0, .9, .5); } 20.4%, 100% { translate: 0 var(--hide); rotate: 7deg; } }
+@keyframes drift { from { translate: -6vw 0 } to { translate: 6vw 0 } }
+@keyframes bob   { from { transform: translateY(6px) } to { transform: translateY(-14px) } }                      /* up and down */
+@keyframes roll  { from { translate: calc(var(--period) * -1) 0 } to { translate: 0 0 } }                       /* and on, in one direction */
+@keyframes spin  { to { rotate: 360deg } }
+
+/* stairs home: the same staircase as the project pages, with the letters standing on its steps */
+.homestairs { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.homestairs .step-body { fill: #1d140d; stroke: #7a5a38; stroke-width: 3; }   /* old dark wood */
+.standing { position: absolute; list-style: none; transition: translate 1.1s var(--ease-out), opacity .8s; }
+.scene.stairhome { background: radial-gradient(80% 60% at 50% 30%, #231911, #0d0907 70%), #0d0907; }
+.scene.stairhome::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='72'%3E%3Cpath d='M0 1H150M0 37H150M1 0V36M76 36V72' stroke='%236a4a33' stroke-opacity='.6' stroke-width='1.6' fill='none'/%3E%3C/svg%3E"); }   /* brick wall */
+.fog { position: absolute; left: -20%; width: 140%; height: 45%; top: var(--y); background: radial-gradient(50% 50% at 50% 50%, rgb(200 170 120 / .08), transparent 70%); filter: blur(24px); animation: fogdrift var(--dur) ease-in-out infinite alternate; pointer-events: none; }
+
+.mote { position: absolute; left: var(--x); top: var(--y); width: 3px; height: 3px; border-radius: 50%; background: rgb(255 220 170 / .6); animation: mote var(--d) ease-in-out infinite alternate; pointer-events: none; }
+@keyframes fogdrift { from { translate: -6% 0 } to { translate: 6% 0 } }
+
+@keyframes mote { to { translate: 14px -46px; opacity: .15 } }
+
+/* the old basement light: off until the chain is pulled, then a pool of light and a beam follow the pointer */
+:root { --cord: clamp(60px, 14vh, 140px); }
+.shade, .lamp, .chain { display: none; }
+.shade { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; transition: opacity .6s; }   /* the darkness, with a spotlight cut out of it */
+:where(:root[data-layout="stairs"]) :is(.shade, .lamp, .chain) { display: block; }
+
+
+
+
+
+
+
+
+.stage[data-mode="zoom"] :is(.shade, .lamp, .chain) { opacity: 0; transition: opacity .5s; pointer-events: none; }
+.lamp { position: absolute; z-index: 3; top: -4px; left: 50%; width: 30px; margin-left: -15px; pointer-events: none; transition: opacity .5s; }   /* the bulb stays put */
+.cord { display: block; width: 3px; height: var(--cord); margin: 0 auto; background: #0a0908; }
+.socket { position: relative; z-index: 1; display: block; width: 18px; height: 20px; margin: 0 auto -3px; border-radius: 3px 3px 5px 5px; background: repeating-linear-gradient(180deg, #4a4540 0 3px, #2a2622 3px 5px); }
+.bulb { position: relative; display: block; width: 30px; height: 42px; border-radius: 50% 50% 48% 48% / 56% 56% 44% 44%; box-shadow: inset 0 0 6px rgb(0 0 0 / .6);
+  background: radial-gradient(circle at 50% 50%, rgb(255 246 216 / var(--power, 0)), rgb(255 198 110 / calc(var(--power, 0) * .9)) 55%, rgb(255 154 60 / calc(var(--power, 0) * .8))), radial-gradient(circle at 38% 30%, rgb(150 154 160 / .55), rgb(55 58 64 / .85)); }
+.bulb::before { content: ""; position: absolute; left: 50%; top: 42%; width: 10px; height: 14px; margin-left: -5px; border: 2px solid #ffe2a8; border-top: 0; border-radius: 0 0 50% 50%; opacity: var(--power, 0); filter: drop-shadow(0 0 3px #ffb347); }   /* the filament */
+.bulb::after { content: ""; position: absolute; left: 50%; top: 52%; width: 360px; height: 360px; margin: -180px 0 0 -180px; border-radius: 50%; pointer-events: none; mix-blend-mode: screen; opacity: var(--power, 0); background: radial-gradient(circle, rgb(255 205 130 / .6), rgb(255 150 60 / .16) 35%, transparent 65%); }   /* the halo */
+
+
+
+
+.chain { position: absolute; z-index: 4; top: 0; left: calc(50% + 34px); width: 24px; height: calc(var(--cord) + 96px); padding: 0; cursor: pointer; transition: translate .15s, opacity .5s; background: radial-gradient(circle, #8a8277 2px, transparent 2.6px) 50% 0 / 8px 8px repeat-y; }
+.chain::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; border: 3px solid #9a9184; }
+.chain:hover::after, .chain:focus-visible::after { border-color: #ffd9a0; box-shadow: 0 0 10px rgb(255 190 110 / .7); }
+.chain.pulled { translate: 0 14px; }
+/* glow-in-the-dark chalk on the wall: plain chalk in the light, a green glow in the dark that fades as the charge runs out */
+.chalk { display: none; position: absolute; z-index: 3; left: calc(50% + 52px); top: calc(var(--cord) + 95px); width: 230px; height: 180px; pointer-events: none;
+  --glow: .8; color: var(--chalk-ink, #9dffc4); opacity: var(--chalk-show, .8);
+  filter: drop-shadow(0 0 calc(var(--glow) * 7px) rgb(90 255 160 / calc(var(--glow) * .85))) drop-shadow(0 0 calc(var(--glow) * 22px) rgb(60 230 140 / calc(var(--glow) * .45))); }
+:where(:root[data-layout="stairs"]) .chalk { display: block; }
+.stage[data-mode="zoom"] .chalk { opacity: 0; transition: opacity .5s; }
+.chalk-arrow { fill: none; stroke: currentColor; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; transform-box: view-box; transform-origin: 182px 150px; transition: scale .4s var(--ease-out); }
+.chalk-word { fill: currentColor; font-family: Caveat, 'Bradley Hand', 'Segoe Print', cursive; font-size: 40px; font-weight: 600; letter-spacing: 1px; transform-box: fill-box; transform-origin: center; rotate: -9deg; }
+.chain:hover ~ .chalk .chalk-arrow, .chain:focus-visible ~ .chalk .chalk-arrow { scale: 1.16; }
+@media (max-width: 560px) {             /* not enough wall on the right: a smaller arrow comes from the left instead */
+  .chalk { left: auto; right: calc(50% - 38px); top: calc(var(--cord) + 100px); width: 170px; height: 133px; }
+  .chalk-arrow { scale: -1 1; transform-origin: 115px 90px; }
+  .chain:hover ~ .chalk .chalk-arrow, .chain:focus-visible ~ .chalk .chalk-arrow { scale: -1.14 1.14; }
+  .chalk-word { display: none; }
+}
+.pipe { position: absolute; left: 0; right: 0; top: var(--y); height: 14px; background: linear-gradient(#6b5a4a, #2d241d 50%, #120e0b); box-shadow: 0 6px 10px rgb(0 0 0 / .5); pointer-events: none; }
+.pipe::before, .pipe::after { content: ""; position: absolute; top: -4px; width: 12px; height: 22px; background: #3a2e25; border-radius: 2px; }
+.pipe::before { left: 22%; }
+.pipe::after { left: 71%; }
+.web { position: absolute; top: 0; left: 0; width: clamp(90px, 14vw, 190px); opacity: .7; pointer-events: none; }
+
+/* arrows between the three home screens: sky (top), neon sign (middle), basement (bottom) */
+.hops { position: absolute; z-index: 4; left: var(--pad); top: 50%; display: grid; gap: 1.2rem; translate: 0 -50%; transition: opacity .4s; --hop: #f3efe7; }
+[data-layout="puppet"] .hops { --hop: #1c2a3a; }
+[data-layout="stairs"] .hops { --hop: #e8d3b0; }
+.stage[data-mode="zoom"] .hops { opacity: 0; pointer-events: none; }
+.stage.returning[data-mode="zoom"] .hops { opacity: 1; }
+.hop { display: flex; align-items: center; gap: .65rem; padding: 0; color: var(--hop); font-weight: 600; font-size: .85rem; }
+.hop.up { --nudge: -4px; }
+.hop.down { --nudge: 4px; }
+.hop svg { width: 46px; height: 46px; padding: 11px; border: 2px solid currentColor; border-radius: 50%; background: rgb(0 0 0 / .28); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: hopbob 2.4s ease-in-out infinite; transition: background-color .3s; }
+
+/* scroll indicator on the letter pages: where you are among the five, what is up and down, and a ring that fills as a strong scroll builds */
+.scrollhint { position: fixed; right: var(--pad); top: 50%; translate: 0 -50%; display: grid; justify-items: center; gap: .45rem; opacity: .42; transition: opacity .35s; }
+.scrollhint:hover, .scrollhint.pulling { opacity: 1; }
+.sc-label { min-height: 1em; font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: 0; transition: opacity .3s; }
+.scrollhint:hover .sc-label, .scrollhint.pulling .sc-label { opacity: 1; }
+.sc-btn { --p: 0; position: relative; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border-radius: 50%; color: var(--ink); background: conic-gradient(var(--ink) calc(var(--p) * 360deg), rgb(18 13 12 / .2) 0); transition: opacity .3s; }
+.sc-btn::before { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: var(--accent); }
+.sc-btn svg { position: relative; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.sc-btn.up { --nudge: -3px; }
+.sc-btn.down { --nudge: 3px; }
+.sc-btn:disabled { opacity: .25; cursor: default; }
+.rail { display: grid; justify-items: center; gap: 6px; padding-block: .2rem; }
+.rail i { width: 5px; height: 5px; border-radius: 99px; background: rgb(18 13 12 / .3); transition: height .4s var(--ease-out), background-color .3s; }
+.rail i.on { height: 18px; background: var(--ink); }
+@media (max-width: 640px) { .sc-label { display: none; } .sc-btn { width: 26px; height: 26px; } }
+.hop:hover svg, .hop:focus-visible svg { background: rgb(0 0 0 / .5); }
+.hops { --pu: 0; --pd: 0; }   /* how far a scroll has built up, up and down: the arrow swells with it */
+.hop.up svg { scale: calc(1 + var(--pu) * .3); background: rgb(0 0 0 / calc(.28 + var(--pu) * .4)); }
+.hop.down svg { scale: calc(1 + var(--pd) * .3); background: rgb(0 0 0 / calc(.28 + var(--pd) * .4)); }
+.hop svg { transition: background-color .3s, scale .3s var(--ease-out); }
+@keyframes hopbob { 50% { translate: 0 calc(var(--nudge) * 1.5) } }
+@media (max-width: 640px) { .hop span { display: none; } }
+
+
+
+.scene.stairhome::after { display: none; }
+[data-layout="stairs"] .brand, [data-layout="stairs"] .hint { color: #e8d3b0; }
+.stairhome .paint { stroke: #0a0604; stroke-width: 3; stroke-linejoin: round; }
+.stairhome .cutout { filter: drop-shadow(0 6px 10px rgb(0 0 0 / .7)); }
+@media (max-width: 640px) {
+  .motion { font-size: .75rem; padding: .3rem .65rem; }
+}
+@keyframes sway  { 0%, 100% { rotate: -2.6deg } 50% { rotate: 2.6deg } }
+@keyframes fall  { 0% { translate: 0 -125vh; animation-timing-function: cubic-bezier(.55, 0, 1, .6) } 58% { translate: 0 0; animation-timing-function: cubic-bezier(.2, .7, .4, 1) }
+                   72% { translate: 0 16px; animation-timing-function: ease-in-out } 86% { translate: 0 -5px; animation-timing-function: ease-in-out } 100% { translate: 0 0 } }
+/* Reduced motion: follows the system setting by default, the .motion button overrides it */
+:root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after {
+  animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important; transition-delay: 0s !important;
+}

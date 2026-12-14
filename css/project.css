@@ -1,0 +1,58 @@
+/* ==========================================================================
+   4. Project view (same layout, tinted with the clicked letter)
+   ========================================================================== */
+.project {
+  position: fixed; inset: 0; overflow: auto; display: grid; grid-template-rows: auto 1fr auto;
+  padding: var(--pad); padding-top: calc(var(--pad) + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom, 0px));
+  color: var(--ink);
+  opacity: 0; visibility: hidden;
+  transition: opacity .55s ease, visibility 0s .55s, transform .5s var(--ease-out);
+}
+.project.is-open { opacity: 1; visibility: visible; transition: opacity .55s ease, visibility 0s, transform .5s var(--ease-out); }
+.leaning { transition: none !important; }   /* while a scroll builds the screen follows it directly, then eases back */
+
+.back { font-weight: 600; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .35s var(--ease-out); }
+.back:hover { background-size: 100% 2px; }
+
+.content { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 2rem 4rem; align-items: center; align-content: center; padding-block: 2rem; }
+.title { font-size: clamp(3.25rem, min(11vw, calc(78vw / var(--len, 6))), 9.5rem); font-weight: 800; font-variation-settings: "wdth" 75; letter-spacing: -.035em; line-height: .92; overflow-wrap: anywhere; }
+.cta { margin-top: 2.6rem; }
+.cta[hidden] { display: none; }
+.cta a { display: inline-flex; align-items: center; gap: .3rem; padding: .7rem 1.4rem; border: 2px solid var(--ink); border-radius: 99px; color: var(--ink); font-size: 1rem; font-weight: 650; text-decoration: none; transition: background-color .25s, color .25s; }
+.cta a:hover, .cta a:focus-visible { background: var(--ink); color: var(--accent); }
+.cta b { font-weight: 600; transition: translate .3s var(--ease-out); }
+.cta a:hover b, .cta a:focus-visible b { translate: 2px -2px; }
+.lead { margin-top: 1.5rem; max-width: 34ch; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.35; }
+
+.steps { list-style: none; counter-reset: step; margin-top: 2.25rem; max-width: 34rem; padding: 0; }
+.steps li {
+  counter-increment: step; margin-left: calc((var(--i) - 3) * 2.25rem); display: grid; grid-template-columns: 2.5rem 1fr; padding: .85rem 0;
+  border-top: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent); font-size: 1.15rem; font-weight: 500;
+}
+.steps li::before { content: counter(step); font-weight: 800; }
+.steps:empty { display: none; }
+.facts { margin-top: 2rem; max-width: 36rem; }
+.facts div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: .7rem 0; border-top: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent); }
+.facts dt { padding-top: .25rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.facts dd { margin: 0; font-size: 1.05rem; font-weight: 500; }
+.facts:empty { display: none; }
+
+.slot { height: 62vh; width: 100%; }   /* empty on purpose: the sign's letter lands here */
+.content.on .rise { animation: rise .85s var(--ease-out) backwards; animation-delay: calc(.3s + var(--i, 0) * 90ms); }
+
+.nav { display: flex; align-items: flex-start; gap: .6rem; list-style: none; padding: 0; }
+.nav li { padding-top: calc(var(--n) * .45rem); }      /* the buttons step down in reading order */
+.project.is-open .nav li { animation: drop .7s var(--ease-out) backwards; animation-delay: calc(.9s + var(--n) * .09s); }
+.nav a {
+  display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border: 2px solid var(--ink); border-radius: 50%;
+  color: var(--ink); font-weight: 700; text-decoration: none; transition: background-color .25s, color .25s, transform .35s var(--ease-out);
+}
+.nav a:hover { transform: translateY(-.25rem); }
+.nav a[aria-current] { background: var(--ink); color: var(--accent); }
+
+@media (max-width: 780px) {
+  .content { grid-template-columns: 1fr; gap: 1.5rem; }
+  .slot { order: -1; height: 20vh; }
+  .stairs.on { opacity: .2; }
+}

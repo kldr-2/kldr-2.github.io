@@ -1,0 +1,42 @@
+/* ==========================================================================
+   5. Motion
+   ========================================================================== */
+@keyframes ignite  { 0% { opacity: 0 } 6% { opacity: .9 } 10% { opacity: .08 } 18% { opacity: 1 } 24% { opacity: .2 } 32% { opacity: .85 } 38% { opacity: .12 } 54%, 100% { opacity: 1 } }
+@keyframes fade-in { from { opacity: 0 } }
+@keyframes hint    { 0%, 100% { opacity: .25 } 50% { opacity: .65 } }
+@keyframes rise    { from { opacity: 0; transform: translateY(1.75rem) } }
+@keyframes drop    { from { opacity: 0; translate: 0 -1.5rem } }
+@keyframes buzz    { 0%, 90%, 100% { fill-opacity: 1; stroke-opacity: 1 } 91% { fill-opacity: .4; stroke-opacity: .3 } 92% { fill-opacity: 1; stroke-opacity: 1 } 94% { fill-opacity: .55; stroke-opacity: .5 } 94.6% { fill-opacity: 1; stroke-opacity: 1 } }
+
+.corner { position: fixed; z-index: 10; top: calc(var(--pad) + env(safe-area-inset-top, 0px)); right: var(--pad); display: flex; align-items: center; gap: .5rem; }
+.replay { display: grid; place-items: center; width: 2.15rem; height: 2.15rem; padding: 0; border-radius: 50%; border: 1px solid rgb(243 239 231 / .3); background: rgb(18 13 12 / .78); color: var(--bone); }
+.replay svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: rotate .5s var(--ease-out); }
+.replay:hover svg, .replay:focus-visible svg { rotate: -200deg; }
+.replay[hidden], :root[data-motion="reduce"] .replay { display: none; }
+.motion {
+  padding: .35rem .85rem; border-radius: 99px; border: 1px solid rgb(243 239 231 / .3);
+  background: rgb(18 13 12 / .78); color: var(--bone); font-size: .85rem; font-weight: 500;
+}
+.sheet { position: fixed; inset: -45%; visibility: hidden; }   /* oversized, so the next page's colour never leaves a gap */
+.sheet > .preview { position: absolute; left: 23.684%; top: 23.684%; width: 52.632%; height: 52.632%; overflow: hidden; }   /* the viewport-sized middle of the sheet */
+.preview.scene { display: block; }
+.preview.neonview { background: #120d0c; }
+.preview .wall { display: block; }
+.preview .logo { pointer-events: none; }
+.preview-dark { position: absolute; inset: 0; pointer-events: none; background: rgb(2 3 5 / .985); }   /* the basement going dark as you arrive */
+.stage[data-mode="zoom"] .logo { z-index: 5; }                                                         /* opening or closing a page: the letter rides above the dark, the lamp and the chain */
+.lane { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }                      /* the staircase as drawn inside the next page, under its letter */
+.preview-letter { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }         /* the next page's letter, riding in with its colour */
+
+.trip { position: fixed; inset: 0; overflow: hidden; pointer-events: none; background: var(--accent); }   /* the letter-to-letter journey, drawn as one picture */
+.trip[hidden] { display: none; }
+.trip > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.trip-letter { stroke: #120d0c; stroke-width: 5.2; paint-order: stroke; stroke-linejoin: round; }
+.trip-ghost { pointer-events: none; }
+.project .nav { transition: opacity .35s ease; }
+.project.tripping .nav { opacity: 0; transition-duration: .2s; }   /* the letter buttons step aside while the pages pass */
+.trip-ghost > header, .trip-ghost nav, .trip-ghost .scrollhint { visibility: hidden; }
+@media (max-width: 780px) { .trip .step-body { opacity: .2; } }
+.step-body { fill: color-mix(in srgb, var(--ink) 15%, var(--accent)); stroke: var(--ink); stroke-width: 3.5; stroke-linejoin: round; }   /* the one staircase: a solid body, darker than the page */
+
+.snap .letter, .snap .rim { transition: none !important; }
