@@ -1,11 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="328 258 144 144" role="img" aria-label="kldr2">
-  <defs>
-    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
-      <stop offset="0" stop-color="#7f3398"/>
-      <stop offset="1" stop-color="#2a1245"/>
-    </radialGradient>
-  </defs>
-  <rect x="328" y="258" width="144" height="144" rx="30" fill="url(#bg)"/>
+  <rect x="328" y="258" width="144" height="144" rx="30" fill="#efe8da"/>
   <g stroke="#3b2563" stroke-linejoin="round" stroke-linecap="round">
     <!-- neck -->
     <path fill="#efe7d6" stroke-width="4.5" d="M390 366 L388 404 L412 404 L410 366 Z"/>
