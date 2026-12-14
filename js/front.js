@@ -245,6 +245,11 @@ async function enterFront() {                     // and back: the front page sl
   } else setTimeout(() => logo.classList.add('lit'), 3400);   // after the ignition sequence
   if (!location.hash.slice(1)) {            // no address: the front page, with its intro
     showFront(true); stage.style.visibility = 'hidden';
-    if (reduced()) restHero(); else { front.classList.add('intro'); heroAt(0); playHero(0, true); }
+    if (reduced()) restHero();
+    else {                                  // the picture starts full-screen: it must not grow into place over the page underneath
+      frontArt.style.transition = 'none'; front.classList.add('intro');
+      void frontArt.offsetWidth; frontArt.style.transition = '';
+      heroAt(0); playHero(0, true);
+    }
   } else { front.inert = true; heroAt(TL.end); }
 })();

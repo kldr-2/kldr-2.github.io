@@ -28,3 +28,4 @@ body {
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 [hidden]:not([hidden=until-found i]) { display: none !important; }
 ::selection { background: #b98cff; color: #fff; }
+html:not([data-layout]) .stage { visibility: hidden; }   /* nothing of the sign shows before the scripts have set the page up */
