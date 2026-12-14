@@ -1,6 +1,6 @@
 # kldr2 — Portfolio
 
-Live at **https://kldr-2.github.io**
+[![View Live Site](https://img.shields.io/badge/View_Live_Site-05070F?style=for-the-badge&logo=vercel&logoColor=white)](https://kldr-2.github.io)
 
 Personal portfolio of Dylan Zandbergen, software engineer focused on AI and data.
 Each letter of the KLDR2 sign opens a project.
