@@ -204,7 +204,7 @@ async function leaveFrontTo(key, ms = TRAVEL) {  // straight from the front page
   busy = true; showFront(false); cancelAnimationFrame(HERO.raf); clearTimeout(HERO.crackle); hoverTag(null);   // (as a deep link would) and slides in,
   setLayout(root.dataset.layout);                 // so no home screen's start-up or zoom is half-way through underneath it. The home screen is
   stage.style.visibility = ''; fallMode = false;  // built at rest anyway, for when "Back to the sign" is pressed.
-  logo.classList.add('lit', 'zooming'); stage.dataset.mode = 'zoom'; scene.style.visibility = 'hidden';
+  logo.classList.add('lit', 'zooming'); stage.dataset.mode = 'zoom'; scene.style.visibility = 'hidden'; scene.classList.add('sunk');
   stage.style.setProperty('--fx', '50%'); stage.style.setProperty('--fy', '50%');
   const layers = [flood, stairs, project];
   layers.forEach((el) => { el.style.transition = 'none'; });
@@ -238,7 +238,7 @@ async function enterFront() {                     // and back: the front page sl
   setLayout(HOMES.includes(layout) ? layout : 'puppet');
   const key = location.hash.slice(1);
   if (key in PROJECTS) {                    // deep link: land directly inside the letter
-    logo.classList.add('lit', 'zooming'); stage.dataset.mode = 'zoom'; scene.style.visibility = 'hidden';
+    logo.classList.add('lit', 'zooming'); stage.dataset.mode = 'zoom'; scene.style.visibility = 'hidden'; scene.classList.add('sunk');
     [flood, stairs].forEach((el) => { el.style.transition = 'none'; el.classList.add('on'); });
     paint(key); layoutStairs(key); applyBox(camera(key, 1)); current = key; setOpen(true);
     requestAnimationFrame(() => [flood, stairs].forEach((el) => { el.style.transition = ''; }));

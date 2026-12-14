@@ -28,7 +28,7 @@ function wave({ k, depth, fill, roll, dur }, W, H, i) {   // cardboard swells: a
   const P = Math.max(170, W * .17) * k, A = Math.max(16, H * .028) * k, pad = 24, w = W + 2 * P, h = pad + A + H * depth + 60, n = Math.ceil(w / P) + 1;
   const crest = (dy) => `M0 ${pad + A + dy}` + `c${.3 * P} 0 ${.25 * P} ${-A} ${.62 * P} ${-A}c${.1 * P} 0 ${.15 * P} ${A} ${.38 * P} ${A}`.repeat(n);
   const d = `${crest(0)}V${h}H0Z`, svg = ns('svg', { class: 'wave', width: w, height: h, viewBox: `0 0 ${w} ${h}` });
-  svg.style.cssText = `--period:${P}px;--roll:${roll}s;--dur:${dur}s;z-index:${2 * i + 1};animation-delay:${-i * 3.1 - sceneAge}s,${-i * 1.3 - sceneAge}s`;
+  svg.style.cssText = `--z:${2 * i + 1};--period:${P}px;--roll:${roll}s;--dur:${dur}s;z-index:${2 * i + 1};animation-delay:${-i * 3.1 - sceneAge}s,${-i * 1.3 - sceneAge}s`;
   svg.append(ns('path', { class: 'board', d }), ns('path', { d, fill }), ns('path', { class: 'grain', d }),
              ns('path', { d: crest(A * .5), fill: 'none', stroke: 'rgb(255 255 255 / .38)', 'stroke-width': 3 }),
              ns('path', { d: crest(A * 1.05), fill: 'none', stroke: 'rgb(255 255 255 / .2)', 'stroke-width': 3 }));
@@ -73,12 +73,12 @@ function penguinJump(W, H, from, to, at, later) {  // a penguin leaps out from b
   const delay = `${3.2 + later - sceneAge}s`, rise = ph + 22 + Math.max(70, H * .15), b0 = w0 - ph * depth(from) - 38, b1 = w1 - ph * depth(to) - 38;   // deep enough that no foot pokes over the wave while it waits
   const outer = document.createElement('div'), lift = document.createElement('div'), turn = document.createElement('div');
   outer.className = 'penguin'; lift.className = 'penguin-lift'; turn.className = 'penguin-turn';
-  outer.style.cssText = `left:${x}px;bottom:${b0}px;width:${pw}px;height:${ph}px;--jx:${X}px;--jy:${-rise}px;--jend:${b0 - b1}px;--z0:${2 * from};--z1:${2 * to};--s0:${depth(from)};--s1:${depth(to)};animation-delay:${delay}`;
+  outer.style.cssText = `--z:${2 * from};left:${x}px;bottom:${b0}px;width:${pw}px;height:${ph}px;--jx:${X}px;--jy:${-rise}px;--jend:${b0 - b1}px;--z0:${2 * from};--z1:${2 * to};--s0:${depth(from)};--s1:${depth(to)};animation-delay:${delay}`;
   lift.style.animationDelay = delay; turn.style.animationDelay = delay;
   turn.append(penguin()); lift.append(turn); outer.append(lift);
   const splash = (cx, i, water, A, cls) => {      // pops up from behind the wave in front of that gap, like a prop on a stage
     const sw = ph * 1.05, sh = sw * .8, el = document.createElement('div');
-    el.className = `splash ${cls}`; el.style.cssText = `left:${cx}px;bottom:${water + A * .5}px;--sw:${sw}px;--hide:${sh + A + 26}px;z-index:${2 * i};animation-delay:${delay}`;
+    el.className = `splash ${cls}`; el.style.cssText = `--z:${2 * i};left:${cx}px;bottom:${water + A * .5}px;--sw:${sw}px;--hide:${sh + A + 26}px;z-index:${2 * i};animation-delay:${delay}`;
     el.append(splashCut());
     return el;
   };

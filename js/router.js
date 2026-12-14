@@ -10,6 +10,7 @@ async function open(key) {
   const [fx, fy] = floodOrigin(key);                  // the flood grows out of the clicked letter
   stage.style.setProperty('--fx', `${fx * 100}%`); stage.style.setProperty('--fy', `${fy * 100}%`);
   if (root.dataset.layout !== 'neon') { scene.querySelector(`[data-key="${key}"]`).classList.add('picked'); if (root.dataset.layout === 'stairs') scene.classList.add('away'); }
+  scene.classList.add('sunk');                                 // the sky's sea goes down while the page takes over
   fallMode = root.dataset.layout === 'puppet';                 // the letter falls into its page from above, with a bounce
   if (fallMode) dropCutout(key);
   if (root.dataset.layout === 'stairs') stairsToPage(key, 1900);   // on the stairs home the others are pulled up out of frame
@@ -25,6 +26,7 @@ async function open(key) {
 async function close() {
   busy = true; const key = current; setOpen(false); stage.classList.add('been-away'); scene.style.visibility = ''; fallMode = false;
   flood.classList.remove('on'); scene.classList.remove('away');
+  void scene.offsetWidth; scene.classList.remove('sunk');     // and comes back up as the sky returns
   if (root.dataset.layout === 'stairs') stairsToHome(key, 1500); else stairs.classList.remove('on');
   await tween(1, 0, 1500, (e) => {
     applyBox(camera(key, e));
