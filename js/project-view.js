@@ -21,6 +21,23 @@ function fillContent(scope, key) {               // the words of a page, written
     li.className = 'rise'; li.style.setProperty('--i', i + 3); li.textContent = text;
     return li;
   }));
+  at('facts').classList.toggle('is-list', Boolean(p.projects));
+  if (p.projects) {                               // a page that lists several projects: name, who it was for, a line about it and a link
+    at('facts').replaceChildren(...p.projects.map((item, i) => {
+      const row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+      row.className = 'rise'; row.style.setProperty('--i', i + 3); dt.textContent = item.name;
+      if (item.for) dd.append(Object.assign(document.createElement('small'), { textContent: item.for }));
+      dd.append(Object.assign(document.createElement('p'), { textContent: item.text }));
+      if (item.link) {
+        const a = Object.assign(document.createElement('a'), { href: item.link, target: '_blank', rel: 'noopener', textContent: 'Visit site ' });
+        a.append(Object.assign(document.createElement('b'), { textContent: '↗' }));
+        a.querySelector('b').setAttribute('aria-hidden', 'true'); dd.append(a);
+      }
+      row.append(dt, dd);
+      return row;
+    }));
+    return;
+  }
   at('facts').replaceChildren(...(p.facts ?? []).map(([label, value], i) => {
     const row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
     row.className = 'rise'; row.style.setProperty('--i', i + 3); dt.textContent = label; dd.textContent = value;

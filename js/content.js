@@ -16,5 +16,11 @@ const PROJECTS = {
         steps: ['Split videos into lines', 'Assign takes', 'Export finished dubs'] },
   d:  { letter: 'D', color: '#F59316',  ...SOON },
   r:  { letter: 'R', color: '#129FF7', ...SOON },
-  '2': { letter: '2', color: '#F3EFE7', ...SOON },
+  '2': { letter: '2', color: '#F3EFE7',
+         title: 'Other projects', lead: 'Smaller builds and client work outside the main letters.', steps: [],
+         projects: [
+           { name: 'Liquid Glass Gallery', for: 'Barnabas Juhasz, Hungarian painter',
+             text: 'A visually immersive, single-page portfolio website for an artist painter, built around a custom "Liquid Glass" aesthetic.',
+             link: 'https://kldr-2.github.io/BAJU-Liquid-Glass/' },
+         ] },
 };

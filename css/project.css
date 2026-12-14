@@ -37,6 +37,14 @@
 .facts dt { padding-top: .25rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .facts dd { margin: 0; font-size: 1.05rem; font-weight: 500; }
 .facts:empty { display: none; }
+/* a list of projects instead of label / value facts */
+.facts.is-list div { grid-template-columns: 1fr; gap: .4rem; padding: 1.1rem 0; }
+.facts.is-list dt { padding: 0; font-size: 1.35rem; font-weight: 750; letter-spacing: 0; text-transform: none; }
+.facts.is-list small { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+.facts.is-list p { margin-top: .35rem; max-width: 32rem; font-size: 1.05rem; font-weight: 500; line-height: 1.45; }
+.facts.is-list a { display: inline-flex; gap: .3rem; margin-top: .7rem; color: inherit; font-weight: 650; text-underline-offset: .2em; }
+.facts.is-list a b { transition: translate .3s var(--ease-out); }
+.facts.is-list a:hover b, .facts.is-list a:focus-visible b { translate: 2px -2px; }
 
 .slot { height: 62vh; width: 100%; }   /* empty on purpose: the sign's letter lands here */
 .content.on .rise { animation: rise .85s var(--ease-out) backwards; animation-delay: calc(.3s + var(--i, 0) * 90ms); }
