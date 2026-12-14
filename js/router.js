@@ -109,7 +109,7 @@ function route() {
   if (key in PROJECTS) {
     if (frontOn) leaveFrontTo(key);                             // from the front page: straight into the letter's page
     else if (!current) open(key); else if (key !== current) swap(key);
-  } else if (current) { if (!key) pending = true; close(); }    // a letter page straight back to the front page goes by the sign
+  } else if (current) { if (!key) enterFrontFromPage(); else close(); }   // a letter page: straight back to the start page, or to the sign
   else if (!key) { if (!frontOn) enterFront(); }
   else if (frontOn) leaveFront();                               // #sign (or anything else): the three playful screens
 }

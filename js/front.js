@@ -154,6 +154,7 @@ front.addEventListener('click', (e) => {          // a click skips the intro; af
 front.addEventListener('touchstart', () => { if (HERO.intro) skipIntro(); }, { passive: true });
 onward.addEventListener('click', () => { location.hash = 'sign'; });
 $('tofront').addEventListener('click', () => { location.hash = ''; });
+$('tostart').addEventListener('click', () => { location.hash = ''; });
 
 (function fillFront() {                           // the front page's words come from the same entries as the letter pages
   const about = PROJECTS.k;
@@ -218,6 +219,27 @@ async function leaveFrontTo(key, ms = TRAVEL) {  // straight from the front page
     moving.forEach((el) => { el.style.willChange = ''; el.getAnimations().forEach((a) => a.cancel()); });
   }
   front.classList.remove('on'); boltLayer.replaceChildren();
+  settle();
+}
+async function enterFrontFromPage(ms = TRAVEL) { // a letter's page straight back to the start page: the front page slides in over it,
+  busy = true; showFront(true); restHero();        // then the sign is put back to its resting home screen out of sight
+  if (!reduced()) {
+    const W = innerWidth, moving = [front, stage, project];
+    moving.forEach((el) => { el.style.willChange = 'translate'; });
+    await Promise.all([stepTo(front, [-W, 0], [0, 0], ms, 0), stepTo(stage, [0, 0], [W * .35, 0], ms, 0), stepTo(project, [0, 0], [W * .35, 0], ms, 0)]);
+    moving.forEach((el) => { el.style.willChange = ''; el.getAnimations().forEach((a) => a.cancel()); });
+  }
+  stage.style.visibility = 'hidden';
+  const layers = [flood, stairs, project];
+  layers.forEach((el) => { el.style.transition = 'none'; });
+  stairs.getAnimations({ subtree: true }).forEach((a) => a.cancel()); stairs.style.removeProperty('clip-path');
+  setOpen(false); flood.classList.remove('on'); stairs.classList.remove('on');
+  stage.dataset.mode = 'home'; stage.classList.remove('returning'); logo.classList.remove('zooming');
+  letters.forEach((l) => l.classList.remove('is-active'));
+  current = null; fallMode = false; Object.keys(puppetCache).forEach((k) => delete puppetCache[k]);
+  setLayout(root.dataset.layout); scene.style.visibility = ''; applyBox(homeBox());
+  void project.offsetWidth; layers.forEach((el) => { el.style.transition = ''; });
+  document.title = 'kldr2';
   settle();
 }
 async function enterFront() {                     // and back: the front page slides in over the sign
