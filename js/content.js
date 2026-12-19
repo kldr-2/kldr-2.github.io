@@ -14,10 +14,7 @@ const PROJECTS = {
         /* each tool: [shown name, Wikipedia article title] */
         toolkit: [
           ['Languages', [['JavaScript'], ['TypeScript'], ['Java', 'Java (programming language)'], ['PHP'], ['C#', 'C Sharp (programming language)'], ['GDScript', 'Godot (game engine)'], ['HTML'], ['CSS']]],
-          ['Frameworks', [['React', 'React (software)'], ['Vue.js']]],
-          ['Game engines', [['Godot 4', 'Godot (game engine)'], ['Unity 6', 'Unity (game engine)']]],
-          ['Tools', [['Docker', 'Docker (software)'], ['npm'], ['WebXR']]],
-          ['Focus', [['Game development', 'Video game development'], ['Web front end', 'Front-end web development'], ['AI integration', 'Artificial intelligence']]],
+          ['Tools', [['Docker', 'Docker (software)'], ['npm']]],
         ],
         contact: true },
   l:  { letter: 'L', color: '#18DE97',
