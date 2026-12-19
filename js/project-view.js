@@ -11,6 +11,8 @@ ORDER.forEach((key, n) => {
 
 function fillContent(scope, key) {               // the words of a page, written into the live page or into an invisible copy of it
   const p = PROJECTS[key], at = (id) => (scope === document ? $(id) : scope.querySelector(`#${id}`));
+  at('eyebrow').hidden = !p.eyebrow; at('eyebrow').textContent = p.eyebrow ?? '';
+  at('content').classList.toggle('is-long', Boolean(p.toolkit));   // a page taller than the screen keeps its letter beside the top, not mid-way down
   at('title').textContent = p.title;
   at('title').style.setProperty('--len', Math.max(...p.title.split(' ').map((w) => w.length)));   // the longest word sets the size, so a title never breaks in the middle of a word
   at('lead').textContent = p.lead;
@@ -21,22 +23,6 @@ function fillContent(scope, key) {               // the words of a page, written
     li.className = 'rise'; li.style.setProperty('--i', i + 3); li.textContent = text;
     return li;
   }));
-  const kit = at('toolkit');                     // the tools I work with: one row per kind, each tool a pill that opens its Wikipedia page
-  kit.hidden = !p.toolkit;
-  kit.replaceChildren(...(p.toolkit ? [Object.assign(document.createElement('h2'), { className: 'toolkit-title rise', textContent: 'Toolkit' })] : []),
-    ...(p.toolkit ?? []).map(([group, tools], i) => {
-      const row = document.createElement('div'), name = document.createElement('h3'), list = document.createElement('ul');
-      row.className = 'toolkit-row rise'; row.style.setProperty('--i', i + 4); name.textContent = group;
-      list.append(...tools.map(([label, article = label]) => {
-        const li = document.createElement('li'), a = document.createElement('a');
-        a.href = `https://en.wikipedia.org/w/index.php?title=Special:Search&go=Go&search=${encodeURIComponent(article)}`;
-        a.target = '_blank'; a.rel = 'noopener'; a.textContent = label; a.title = `${label} on Wikipedia`;
-        li.append(a); return li;
-      }));
-      row.append(name, list); return row;
-    }),
-    ...(p.toolkit ? [Object.assign(document.createElement('p'), { className: 'toolkit-note rise', textContent: 'Each one opens its Wikipedia page.' })] : []));
-  if (p.toolkit) kit.lastElementChild.style.setProperty('--i', p.toolkit.length + 4);
   at('contactCta').hidden = !p.contact;
   at('facts').classList.toggle('is-list', Boolean(p.projects));
   if (p.projects) {                               // a page that lists several projects: name, who it was for, a line about it and a link
@@ -55,9 +41,21 @@ function fillContent(scope, key) {               // the words of a page, written
     }));
     return;
   }
-  at('facts').replaceChildren(...(p.facts ?? []).map(([label, value], i) => {
+  const tools = (list) => {                       // a toolkit row's value: small pills, each opening that tool's Wikipedia page
+    const ul = document.createElement('ul'); ul.className = 'pills';
+    ul.append(...list.map(([label, article = label]) => {
+      const li = document.createElement('li'), a = document.createElement('a');
+      a.href = `https://en.wikipedia.org/w/index.php?title=Special:Search&go=Go&search=${encodeURIComponent(article)}`;
+      a.target = '_blank'; a.rel = 'noopener'; a.textContent = label; a.title = `${label} on Wikipedia`;
+      li.append(a); return li;
+    }));
+    return ul;
+  };
+  const rows = [...(p.facts ?? []), ...(p.toolkit ?? []).map(([group, list]) => [group, tools(list)])];   // the toolkit is part of the same table
+  at('facts').replaceChildren(...rows.map(([label, value], i) => {
     const row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
-    row.className = 'rise'; row.style.setProperty('--i', i + 3); dt.textContent = label; dd.textContent = value;
+    row.className = 'rise'; row.style.setProperty('--i', i + 3); dt.textContent = label;
+    if (typeof value === 'string') dd.textContent = value; else dd.append(value);
     row.append(dt, dd);
     return row;
   }));

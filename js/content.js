@@ -9,13 +9,20 @@ const ORDER = ['k', 'l', 'd', 'r', '2'];
 
 const PROJECTS = {
   k:  { letter: 'K', color: '#A535FF',
-        title: 'kldr2', label: 'About', front: { title: 'About & toolkit', lead: 'Who I am, what I build with, and how to reach me.' }, lead: 'A software engineering student focused on AI and data. kldr2 is my online handle, short for kelder, the Dutch word for basement, which is why this sign has stairs. Every letter is a project.', steps: [],
-        facts: [['Focus', 'Software engineering, AI and data-driven business'], ['Minor', 'Digital forensics'], ['Spoken', 'Dutch (native), English (C1)'], ['Approach', 'Analytical, curious, a team player, always after structural, inventive IT solutions']],
-        /* each tool: [shown name, Wikipedia article title] */
+        eyebrow: 'AI engineer', title: 'Dylan Zandbergen', label: 'About',
+        lead: 'Software engineering student specialising in AI and data. I train machine-learning models and build the software that puts them to work.', steps: [],
+        /* the front page has its own intro (the story behind the name) and its own short list of facts */
+        front: { title: 'About & toolkit', lead: 'Who I am, what I build with, and how to reach me.',
+                 intro: 'A software engineering student focused on AI and data. kldr2 is my online handle, short for kelder, the Dutch word for basement.',
+                 facts: [['Focus', 'Software engineering, AI and data-driven business'], ['Minor', 'Digital forensics'], ['Spoken', 'Dutch (native), English (C1)']] },
+        facts: [['Currently', 'Working on an AI model for Waternet that predicts polder water balance'],
+                ['Focus', 'AI engineering, machine learning and data-driven software'],
+                ['Minor', 'Digital forensics']],
+        /* shown as more rows of the same table; each tool: [shown name, Wikipedia article title] */
         toolkit: [
-          ['Languages', [['JavaScript'], ['TypeScript'], ['Java', 'Java (programming language)'], ['Python', 'Python (programming language)'], ['C#', 'C Sharp (programming language)'], ['GDScript', 'Godot (game engine)'], ['HTML'], ['CSS']]],
-          ['Frameworks & engines', [['Vue.js'], ['Godot 4', 'Godot (game engine)']]],
           ['AI & data', [['Machine learning'], ['Data analysis'], ['Predictive modelling', 'Predictive modelling']]],
+          ['Languages', [['Python', 'Python (programming language)'], ['JavaScript'], ['TypeScript'], ['Java', 'Java (programming language)'], ['GDScript', 'Godot (game engine)'], ['HTML'], ['CSS']]],
+          ['Frameworks', [['Vue.js'], ['Godot 4', 'Godot (game engine)']]],
           ['Tools', [['Docker', 'Docker (software)'], ['npm']]],
         ],
         contact: true },

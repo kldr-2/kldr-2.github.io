@@ -158,7 +158,7 @@ $('tostart').addEventListener('click', () => { location.hash = ''; });
 
 (function fillFront() {                           // the front page's words come from the same entries as the letter pages
   const about = PROJECTS.k;
-  $('frontLead').textContent = about.lead.replace(' Every letter is a project.', '').replace(', which is why this sign has stairs', '');
+  $('frontLead').textContent = about.front?.intro ?? about.lead;
   const work = ORDER.filter((k) => k !== 'k' && PROJECTS[k].title !== 'Coming soon'), soon = ORDER.filter((k) => PROJECTS[k].title === 'Coming soon');
   const badge = (k) => Object.assign(document.createElement('span'), { className: 'f-badge', textContent: PROJECTS[k].letter, style: `--c:${PROJECTS[k].color}` });
   const row = (k) => {                            // a line on the front page that leads to a letter's page
@@ -175,7 +175,7 @@ $('tostart').addEventListener('click', () => { location.hash = ''; });
     li.append(row); rows.push(li);
   }
   $('frontWork').replaceChildren(...rows);
-  $('frontFacts').replaceChildren(...about.facts.filter(([dt]) => dt !== 'Approach').flatMap(([dt, dd]) => [Object.assign(document.createElement('dt'), { className: 'f-label', textContent: dt }), Object.assign(document.createElement('dd'), { textContent: dd })]).reduce((out, el, i, all) => {
+  $('frontFacts').replaceChildren(...about.front.facts.flatMap(([dt, dd]) => [Object.assign(document.createElement('dt'), { className: 'f-label', textContent: dt }), Object.assign(document.createElement('dd'), { textContent: dd })]).reduce((out, el, i, all) => {
     if (i % 2 === 0) { const d = document.createElement('div'); d.append(el, all[i + 1]); out.push(d); } return out;
   }, []));
 })();
