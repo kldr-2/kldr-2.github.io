@@ -68,3 +68,19 @@
   .slot { order: -1; height: 20vh; }
   .stairs.on { opacity: .2; }
 }
+
+/* the toolkit: one row per kind of tool, each tool a pill */
+.toolkit { margin-top: 2.6rem; max-width: 40rem; }
+.toolkit[hidden] { display: none; }
+.toolkit-title { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; font-variation-settings: "wdth" 75; letter-spacing: -.03em; line-height: .95; margin-bottom: 1rem; }
+.toolkit-row { display: grid; grid-template-columns: 8.5rem 1fr; gap: .6rem 1rem; align-items: start; padding: .8rem 0; border-top: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent); }
+.toolkit-row:last-of-type { border-bottom: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent); }
+.toolkit-row h3 { padding-top: .45rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.toolkit-row ul { display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; list-style: none; }
+.toolkit-row a {
+  display: inline-block; padding: .32rem .85rem; border: 1.5px solid var(--ink); border-radius: 99px; color: var(--ink);
+  font-size: .92rem; font-weight: 600; text-decoration: none; transition: background-color .2s, color .2s, translate .25s var(--ease-out);
+}
+.toolkit-row a:hover, .toolkit-row a:focus-visible { background: var(--ink); color: var(--accent); translate: 0 -2px; }
+.toolkit-note { margin-top: .8rem; font-size: .85rem; opacity: .7; }
+@media (max-width: 560px) { .toolkit-row { grid-template-columns: 1fr; } .toolkit-row h3 { padding-top: 0; } }

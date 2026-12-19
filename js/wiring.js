@@ -30,7 +30,7 @@ letters.forEach((el) => {
   el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.dispatchEvent(new Event('click')); } });
 });
 $('back').addEventListener('click', () => { location.hash = 'sign'; });
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && current) location.hash = 'sign'; });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && current && !modalOpen()) location.hash = 'sign'; });
 addEventListener('hashchange', route);
 addEventListener('resize', () => {
   if (frontOn) requestAnimationFrame(placeGlow);

@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Contact pop-up: paper and plum, like the front page
+   ========================================================================== */
+.contact {
+  margin: auto; width: min(34rem, calc(100vw - 2rem)); max-height: calc(100svh - 2rem); padding: 0; border: 0; border-radius: 1.25rem;
+  background: var(--paper); color: var(--plum); box-shadow: 0 30px 80px rgb(10 4 20 / .45);
+}
+.contact::backdrop { background: rgb(18 8 32 / .55); backdrop-filter: blur(6px); }
+.contact[open] { animation: contact-in .45s var(--ease-out); }
+.contact[open]::backdrop { animation: contact-fade .35s ease; }
+@keyframes contact-in { from { opacity: 0; translate: 0 1.5rem; scale: .97; } }
+@keyframes contact-fade { from { opacity: 0; } }
+
+.contact-form { position: relative; display: grid; gap: 1rem; padding: clamp(1.5rem, 4vw, 2.25rem); }
+.contact h2 { font-size: clamp(2.2rem, 6vw, 3rem); font-weight: 800; font-variation-settings: "wdth" 75; letter-spacing: -.03em; line-height: .95; }
+.contact-lead { margin-bottom: .25rem; max-width: 28rem; line-height: 1.5; color: color-mix(in srgb, var(--plum) 80%, var(--paper)); }
+.contact label { display: grid; gap: .35rem; font-size: .7rem; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; color: color-mix(in srgb, var(--plum) 70%, var(--paper)); }
+.contact :is(input, textarea) {
+  width: 100%; padding: .7rem .85rem; border: 1.5px solid rgb(44 26 74 / .22); border-radius: .7rem; background: #f8f4ec;
+  font: 400 1rem/1.45 var(--font); letter-spacing: 0; text-transform: none; color: var(--plum); transition: border-color .2s, box-shadow .2s;
+}
+.contact textarea { resize: vertical; min-height: 7.5rem; }
+.contact :is(input, textarea):focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 3px rgb(111 63 200 / .18); }
+
+.contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.2rem; margin-top: .4rem; }
+.contact-send {
+  display: inline-flex; align-items: center; gap: .4rem; padding: .75rem 1.4rem; border-radius: 99px;
+  background: var(--plum); color: var(--paper); font-weight: 650; transition: background-color .25s;
+}
+.contact-send:hover, .contact-send:focus-visible { background: var(--violet); }
+.contact-send b, .f-contact b, .cta button b { transition: translate .3s var(--ease-out); }
+.contact-send:hover b, .contact-send:focus-visible b { translate: 4px 0; }
+.contact-direct { font-size: .9rem; color: color-mix(in srgb, var(--plum) 70%, var(--paper)); }
+.contact-direct a { color: var(--plum); font-weight: 600; text-underline-offset: .2em; }
+.contact-status { font-size: .9rem; font-weight: 600; color: var(--violet); }
+.contact-status:empty { display: none; }
+
+.contact-close { position: absolute; top: 1rem; right: 1rem; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; color: var(--plum); transition: background-color .2s; }
+.contact-close:hover, .contact-close:focus-visible { background: rgb(44 26 74 / .08); }
+.contact-close svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+/* the buttons that open it: on the front page, and on a letter's page next to its other link */
+.f-contact { margin-top: clamp(1.2rem, 3vh, 1.8rem); }
+.f-contact button {
+  display: inline-flex; align-items: center; gap: .4rem; padding: .65rem 1.3rem; border: 1.5px solid var(--plum); border-radius: 99px;
+  font-weight: 650; color: var(--plum); transition: background-color .25s, color .25s;
+}
+.f-contact button:hover, .f-contact button:focus-visible { background: var(--plum); color: var(--paper); }
+.f-contact button:hover b, .f-contact button:focus-visible b, .cta button:hover b, .cta button:focus-visible b { translate: 4px 0; }
+.cta button {
+  display: inline-flex; align-items: center; gap: .3rem; padding: .7rem 1.4rem; border: 2px solid var(--ink); border-radius: 99px;
+  color: var(--ink); font-size: 1rem; font-weight: 650; transition: background-color .25s, color .25s;
+}
+.cta button:hover, .cta button:focus-visible { background: var(--ink); color: var(--accent); }
+.cta + .cta { margin-top: 1rem; }

@@ -95,3 +95,5 @@
 }
 :root[data-motion="reduce"] .cl, :root[data-motion="reduce"] .onward path, :root[data-motion="reduce"] .burst.idle .spin, :root[data-motion="reduce"] .skyglow.idle { animation: none; }
 :root[data-motion="reduce"] .skyglow.idle { opacity: .2; }
+.f-about { margin-top: clamp(1.2rem, 3vh, 1.9rem); }   /* the K line sits on its own above the work list */
+.f-about + .f-work { margin-top: clamp(1rem, 2.6vh, 1.6rem); }

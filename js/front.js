@@ -161,11 +161,13 @@ $('tostart').addEventListener('click', () => { location.hash = ''; });
   $('frontLead').textContent = about.lead.replace(' Every letter is a project.', '').replace(', which is why this sign has stairs', '');
   const work = ORDER.filter((k) => k !== 'k' && PROJECTS[k].title !== 'Coming soon'), soon = ORDER.filter((k) => PROJECTS[k].title === 'Coming soon');
   const badge = (k) => Object.assign(document.createElement('span'), { className: 'f-badge', textContent: PROJECTS[k].letter, style: `--c:${PROJECTS[k].color}` });
-  const rows = work.map((k) => {
+  const row = (k) => {                            // a line on the front page that leads to a letter's page
     const li = document.createElement('li'), a = document.createElement('a'), text = document.createElement('span'), go = ns('svg', { class: 'f-go', viewBox: '0 0 30 12', 'aria-hidden': 'true' });
-    a.href = `#${k}`; text.append(Object.assign(document.createElement('b'), { textContent: PROJECTS[k].title }), Object.assign(document.createElement('small'), { textContent: PROJECTS[k].lead }));
+    a.href = `#${k}`; text.append(Object.assign(document.createElement('b'), { textContent: PROJECTS[k].front?.title ?? PROJECTS[k].title }), Object.assign(document.createElement('small'), { textContent: PROJECTS[k].front?.lead ?? PROJECTS[k].lead }));
     go.append(ns('path', { d: 'M1 6H28.5M23.5 1.5L28.5 6L23.5 10.5' })); a.append(badge(k), text, go); li.append(a); return li;
-  });
+  };
+  const rows = work.map(row);
+  $('frontAbout').replaceChildren(row('k'));
   if (soon.length) {
     const li = document.createElement('li'), row = document.createElement('div'), marks = document.createElement('span');
     row.className = 'f-soon'; marks.append(...soon.map(badge)); marks.querySelectorAll('.f-badge').forEach((b) => b.setAttribute('aria-hidden', 'true'));

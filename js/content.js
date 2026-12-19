@@ -9,8 +9,17 @@ const ORDER = ['k', 'l', 'd', 'r', '2'];
 
 const PROJECTS = {
   k:  { letter: 'K', color: '#A535FF',
-        title: 'kldr2', label: 'About', lead: 'A software engineering student focused on AI and data. kldr2 is my online handle, short for kelder, the Dutch word for basement, which is why this sign has stairs. Every letter is a project.', steps: [],
-        facts: [['Focus', 'Software engineering, AI and data-driven business'], ['Minor', 'Digital forensics'], ['Languages', 'Dutch (native), English (C1)'], ['Approach', 'Analytical, curious, a team player, always after structural, inventive IT solutions']] },
+        title: 'kldr2', label: 'About', front: { title: 'About & toolkit', lead: 'Who I am, what I build with, and how to reach me.' }, lead: 'A software engineering student focused on AI and data. kldr2 is my online handle, short for kelder, the Dutch word for basement, which is why this sign has stairs. Every letter is a project.', steps: [],
+        facts: [['Focus', 'Software engineering, AI and data-driven business'], ['Minor', 'Digital forensics'], ['Spoken', 'Dutch (native), English (C1)'], ['Approach', 'Analytical, curious, a team player, always after structural, inventive IT solutions']],
+        /* each tool: [shown name, Wikipedia article title] */
+        toolkit: [
+          ['Languages', [['JavaScript'], ['TypeScript'], ['Java', 'Java (programming language)'], ['PHP'], ['C#', 'C Sharp (programming language)'], ['GDScript', 'Godot (game engine)'], ['HTML'], ['CSS']]],
+          ['Frameworks', [['React', 'React (software)'], ['Vue.js']]],
+          ['Game engines', [['Godot 4', 'Godot (game engine)'], ['Unity 6', 'Unity (game engine)']]],
+          ['Tools', [['Docker', 'Docker (software)'], ['npm'], ['WebXR']]],
+          ['Focus', [['Game development', 'Video game development'], ['Web front end', 'Front-end web development'], ['AI integration', 'Artificial intelligence']]],
+        ],
+        contact: true },
   l:  { letter: 'L', color: '#18DE97',
         title: 'LoopBooth', lead: 'A collaborative, browser-based dubbing studio.', link: 'https://loopbooth.ai.studio',
         steps: ['Split videos into lines', 'Assign takes', 'Export finished dubs'] },

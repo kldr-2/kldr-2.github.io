@@ -20,6 +20,7 @@ css/
   motion.css          Animations and reduced-motion handling
   home-screens.css    Sky and basement home screens
   front.css           Front page (storm scene and intro)
+  contact.css         Contact pop-up
 js/
   content.js          Project data: edit this to add or change projects
   camera.js           Logo camera and zoom transitions
@@ -28,6 +29,7 @@ js/
   router.js           Hash-based routing (#k, #l, ...)
   wiring.js           Input handling and letter hit areas
   front.js            Front page animation and startup
+  contact.js          Contact pop-up (opens the visitor's email app)
 ```
 
 The scripts are classic `defer` scripts that share one global scope, so they

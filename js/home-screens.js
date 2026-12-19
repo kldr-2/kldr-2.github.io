@@ -431,8 +431,9 @@ function pull(sum, hold = false) {               // everything that shows a scro
   clearTimeout(pullTimer);
   if (sum && !hold) pullTimer = setTimeout(() => { wheelState.sum = 0; pull(0); }, GAP);   // a pause lets it ease back, and the count starts over
 }
+const modalOpen = () => Boolean(document.querySelector('dialog[open]'));   // the contact form takes the keyboard, wheel and touch
 addEventListener('wheel', (e) => {
-  if (e.ctrlKey) return;                         // pinch-zoom, not a scroll
+  if (e.ctrlKey || modalOpen()) return;                         // pinch-zoom, not a scroll
   const now = stamp(e), dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1), dir = Math.sign(dy);
   if (!dir) return;
   if (frontOn && HERO.intro) { skipIntro(); return; }
@@ -450,6 +451,7 @@ addEventListener('wheel', (e) => {
 }, { passive: true });
 let finger = null;
 addEventListener('touchstart', (e) => {
+  if (modalOpen()) { finger = null; return; }
   finger = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: stamp(e), up: atEdge(-1), down: atEdge(1) } : null;
 }, { passive: true });
 addEventListener('touchmove', (e) => {          // the screen follows a pull from the edge, so you can feel how far to go
@@ -471,7 +473,7 @@ addEventListener('touchend', (e) => {
 }, { passive: true });
 addEventListener('touchcancel', () => { finger = null; pull(0); }, { passive: true });
 addEventListener('keydown', (e) => {
-  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.altKey || e.ctrlKey || e.metaKey || modalOpen()) return;
   if (frontOn && HERO.intro) { if (e.key !== 'Tab') { e.preventDefault(); skipIntro(); } return; }
   if (e.key === 'ArrowRight' && frontOn && !busy) { e.preventDefault(); location.hash = 'sign'; return; }
   if (e.key === 'ArrowLeft' && !frontOn && !current && !busy) { e.preventDefault(); location.hash = ''; return; }

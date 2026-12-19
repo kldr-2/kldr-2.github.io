@@ -21,6 +21,23 @@ function fillContent(scope, key) {               // the words of a page, written
     li.className = 'rise'; li.style.setProperty('--i', i + 3); li.textContent = text;
     return li;
   }));
+  const kit = at('toolkit');                     // the tools I work with: one row per kind, each tool a pill that opens its Wikipedia page
+  kit.hidden = !p.toolkit;
+  kit.replaceChildren(...(p.toolkit ? [Object.assign(document.createElement('h2'), { className: 'toolkit-title rise', textContent: 'Toolkit' })] : []),
+    ...(p.toolkit ?? []).map(([group, tools], i) => {
+      const row = document.createElement('div'), name = document.createElement('h3'), list = document.createElement('ul');
+      row.className = 'toolkit-row rise'; row.style.setProperty('--i', i + 4); name.textContent = group;
+      list.append(...tools.map(([label, article = label]) => {
+        const li = document.createElement('li'), a = document.createElement('a');
+        a.href = `https://en.wikipedia.org/w/index.php?title=Special:Search&go=Go&search=${encodeURIComponent(article)}`;
+        a.target = '_blank'; a.rel = 'noopener'; a.textContent = label; a.title = `${label} on Wikipedia`;
+        li.append(a); return li;
+      }));
+      row.append(name, list); return row;
+    }),
+    ...(p.toolkit ? [Object.assign(document.createElement('p'), { className: 'toolkit-note rise', textContent: 'Each one opens its Wikipedia page.' })] : []));
+  if (p.toolkit) kit.lastElementChild.style.setProperty('--i', p.toolkit.length + 4);
+  at('contactCta').hidden = !p.contact;
   at('facts').classList.toggle('is-list', Boolean(p.projects));
   if (p.projects) {                               // a page that lists several projects: name, who it was for, a line about it and a link
     at('facts').replaceChildren(...p.projects.map((item, i) => {
